@@ -11,11 +11,11 @@ This is manuscript copy, not final page layout. Dates, historical claims, rider 
 
 ## Download Chapter 1
 
-**[View or download the complete 15-page Chapter 1 layout](/downloads/books/skateboarding-level-1/TrickBook-Skateboarding-Level-1-Chapter-01-v2.pdf)** *(v2, approximately 13 MB)*
+**[View or download the complete 15-page Chapter 1 layout](/downloads/books/skateboarding-level-1/TrickBook-Skateboarding-Level-1-Chapter-01-v3.pdf)** *(v3 photo-reference edition, approximately 23 MB)*
 
-[![Yellow-led Chapter 1 cover with a four-wheel skateboard](/downloads/books/skateboarding-level-1/chapter-01-cover-v2.png)](/downloads/books/skateboarding-level-1/TrickBook-Skateboarding-Level-1-Chapter-01-v2.pdf)
+[![Yellow-led Chapter 1 cover using real skateboarding photography](/downloads/books/skateboarding-level-1/chapter-01-cover-v3.png)](/downloads/books/skateboarding-level-1/TrickBook-Skateboarding-Level-1-Chapter-01-v3.pdf)
 
-This edition contains the complete Chapter 1 manuscript in the yellow-led scrapbook and notebook system. It replaces the sample-only v1 prototype for editorial review. Generated artwork remains concept material until equipment, mechanics, historical details, and character consistency receive final production sign-off.
+This edition contains the complete Chapter 1 manuscript in the yellow-led scrapbook and notebook system. It replaces generated skate poses with credited Creative Commons documentary photography, adds real historical equipment and pool-skating references, and tightens page spacing across the full chapter. The v2 PDF remains available in the downloads directory for comparison.
 
 The [original nine-page visual prototype](/downloads/books/skateboarding-level-1/TrickBook-Skateboarding-Level-1-Visual-Prototype-v1.pdf) remains available for comparison.
 

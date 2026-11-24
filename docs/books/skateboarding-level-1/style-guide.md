@@ -219,6 +219,8 @@ If an image fails any check, regenerate or correct it before layout. A strong ov
 
 ## Accuracy and sourcing
 
+- Prefer documentary skate photography for historical context, body mechanics, and trick instruction. Generated artwork may establish mood, but it must not be the sole mechanical reference.
+- Record the creator, source URL, license, and required attribution for every external image before it enters layout.
 - Verify trick mechanics against TrickBook data and qualified skaters before publication.
 - Distinguish documented history from community lore.
 - Source dates, firsts, contest results, quotations, and biographical claims.
