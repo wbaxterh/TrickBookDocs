@@ -1,0 +1,84 @@
+---
+title: Action sports knowledge audit
+sidebar_label: Knowledge audit and backlog
+---
+
+# Action sports knowledge audit
+
+**December 15, 2026.** A rider should be able to find a trick, see who does it, find somewhere to practice, save it, and get a sensible next step after landing it. This page tracks the work from the public catalog audit. Check off work after production verification.
+
+## Baseline
+
+The public APIs returned 12,482 distinct records across six catalogs. Stats counted 8,211 total spots versus 8,125 approved results. The 2,120 personal trick records, 533 lists and 411 accounts are separate from the encyclopedia.
+
+| Catalog | Records | Created / updated, Nov 16 to Dec 15 UTC | Coverage |
+| --- | ---: | ---: | --- |
+| Spots | 8,125 | 141 / 209 | 2,050 have terrain, skill level and access notes; 2,326 have operating status |
+| Films | 1,904 | 58 / 81 | 1,875 have rider names; 1,901 list an official watch option |
+| Events | 1,135 | 33 / 105 | 700 current or upcoming and 435 archived; all 461 populated spot references resolve |
+| Editorial riders | 558 | 0 / 0 | 516 with film credits; 1 with signature tricks; all marked unclaimed |
+| Trickipedia | 389 | 17 / 67 | 357 with active tutorials; 174 with reviewed or published next steps |
+| Shops | 371 | Unknown / 35 | 274 with hours; 33 with team riders |
+
+Creation and update counts overlap. Shops omit creation dates; some spot timestamps are missing. These are visible records, not job throughput. Active and official are catalog labels, not playback tests.
+
+### Sport coverage
+
+| Sport | Tricks | Active tutorial | Next step | Films | Profiles | Spots | Current events | Shops |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Skateboarding | 280 | 267 | 97 | 498 | 385 | 7,056 | 21 | 365 |
+| Snowboarding | 74 | 74 | 74 | 239 | 173 | 1,044 | 323 | 61 |
+| Scooter | 16 | 16 | 3 | 192 | 0 | 7,001 | 1 | 2 |
+| Surfing | 7 | 0 | 0 | 599 | 0 | 1 | 38 | 69 |
+| BMX | 6 | 0 | 0 | 46 | 0 | 836 | 48 | 5 |
+| Inline skating | 2 | 0 | 0 | 123 | 0 | 928 | 19 | 10 |
+| Longboarding | 4 | 0 | 0 | 0 | 0 | 4 | 0 | 0 |
+| Wakeboarding | 0 | 0 | 0 | 34 | 0 | 0 | 17 | 8 |
+| MTB | 0 | 0 | 0 | 158 | 0 | 2 | 27 | 5 |
+| Skiing | 0 | 0 | 0 | 19 | 0 | 1,047 | 505 | 15 |
+
+Count each record once per applicable sport. Group surf/surfing, inline/rollerblading, scooter and MTB spelling variants. Other event disciplines are outside this comparison.
+
+## Release checklist
+
+### P0: trust and progression
+
+- [ ] Reconcile conflicting spot publication signals with owner intent. Apply one public policy across discovery, detail, media and companion projections. Verify private, pending, withdrawn and ambiguous fixtures stay out. Check owner access separately. Rebuild derived data and verify removals before expanding imports.
+- [ ] Keep unpublished riders out of discovery. Use canonical identity, biography, sport, location, event timing and venue in Kaori. Test known queries and check destination links after refreshing the index.
+- [ ] Normalize completion across web, mobile, Mongo recommendations and graph projections. Prefer `trickipediaId`; never guess between sports. Test completion and undo for Method Grab in skate and snow. Reconcile historical records before measuring impact.
+- [ ] Use the same edge review rules in the network API, graph and invariant checker. Verify references, same-sport links and an acyclic prerequisite graph before publishing.
+- [ ] Review 63 possible next-step links across 33 tricks already referenced as prerequisites. Of 215 tricks without next steps, 19 are beginner tricks and four of those have candidates. A prerequisite does not automatically make the reverse direction good advice.
+
+The baseline had 1,196 reviewed and 690 published links, all with evidence entries. No self-links, missing targets, cross-category links or prerequisite cycles. Seven slugs occur in both skate and snow; all category plus slug pairs were unique.
+
+### P1: discovery and rider recognition
+
+- [ ] Restore `/trickipedia`, preserve `/tricklist`, list all populated categories, and serve canonical trick content in initial HTML. Verify mobile can browse beyond the default 100 rows.
+- [ ] Add paged public trick, rider, shop, film and spot URLs to sitemaps. Baseline: homepage, 2,254 event-path URLs and 101 media-path URLs. Check a sample of detail links per sport.
+- [ ] Pilot 25 surf profiles, corroborating credited names against primary sources. Include local and emerging riders through organizer and shop nominations. Next: BMX and scooter. Attribute member clips only with consent, independent of editorial identity.
+- [ ] Add sport-specific instruction, techniques and drills, obstacle requirements and suitable practice locations. Start with Pop Up, Bottom Turn, Bunny Hop and beginner scooter gaps.
+- [ ] Model performances with rider, trick, spot, film, timestamp, event, date, evidence and review state. Distinguish a mention from a documented performance. Add structured placements, runs, divisions and scores.
+
+Of 21,655 nonempty film credits, 2,210 matched an editorial name or alias after normalization (10.2%). The 13,251 distinct normalized names are research leads, not verified people. All 1,230 explicit rider-to-film references resolved. The initial queue shortlisted 225 unmatched names, up to 25 per sport with at least two films. Kelly Slater appeared in 54 surf films.
+
+### P1: repeatable ingestion
+
+- [ ] Capture source ID, external ID, observation time, hash, URL and permitted use. Normalize sport IDs while preserving source labels. Store evidence and review state per claim.
+- [ ] Reuse the editorial rider importer's dry-run and batch evidence pattern. Require zero inserts on replay. Preserve prior revisions for rollback, retry failed items only and refresh derived indexes after successful publication.
+- [ ] Record per-source cursors, parser version, failure reason, age and added/changed/unchanged/rejected totals. Separate failed and empty fetches. Preserve event identity on reschedule.
+- [ ] Reconcile public fields with storage contracts. Film, spot and event responses contain 265, 228 and 115 additional top-level fields respectively. Keep computed fields distinct from storage. Consolidate film roles and apply the same rights rules to both film importers. Review three films without an official watch option.
+- [ ] Expand to brands, teams, equipment, milestones, terminology, organizations, publications, training programs and creators. Use verified credits to generate leads, not automatic identity merges.
+
+## Weekly review
+
+Measure unique readers who save a trick and log progress within seven days, and distinct credited riders receiving a first referral. Segment by sport, excluding staff and bots. Track reviewed links per editor-hour, import failures, source age, unmatched credits and beginner next-step coverage (53 of 72). Behavioral baselines require private analytics.
+
+Proposed 90-day targets: 1,000 tricks, 2,500 editorial profiles, 3,000 films, 12,000 approved spots, 1,000 shops, ten sports with profiles, 40% credit matching and 95% beginner next-step coverage. Review quality and actual rider use before raising volume.
+
+## Reproduce the baseline
+
+The first implementation batch adds `node scripts/knowledge-review.js` in the backend. With `ATLAS_URI` and `MONGODB_DATABASE` configured for the intended environment, capture stdout as JSON. It reads the catalog, counts ambiguous spots without listing them, and regenerates the two editorial queues. Review each candidate against its sources. A new result is a lead, not a published claim. Run again after edits to confirm the gap closed.
+
+Page through `/api/trickipedia` (skip, 250), `/api/riders/editorial` (page, 48), `/api/couch/films` (page, 100), `/api/spots` (page, 200), `/api/shops` (cursor, 60) and `/api/events` (cursor, 20, default and archive). Deduplicate IDs, reconcile totals and check event groups for overlap. Normalize credits with Unicode decomposition, mark removal, case folding and punctuation collapse.
+
+Source snapshots: backend `11163cb`, web `209c972`, mobile v2 `26dd110`, docs `bfd93eb`. The audit compared 54 declared collection shapes with public responses and two derived structures. It did not inspect private databases, running jobs or installed builds.
