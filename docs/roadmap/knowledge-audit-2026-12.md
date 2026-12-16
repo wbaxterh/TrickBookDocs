@@ -30,11 +30,13 @@ Chrome opened all 1,904 film pages. Before repairs, 1,644 primary videos and 30 
 
 Rechecking the other 26 primary failures found 12 missing Red Bull watch pages and players, nine private YouTube videos, two removals and one rights block. These 24 films need authorized replacements. Preserve their credits and check the exact edition, publisher, runtime and access terms before restoring playback. *Shaka* responded again, but playback remains unconfirmed. The Vimeo page for *Transgression* responded while its embedded player returned 404.
 
-### Verified performances: the Wallenberg pilot
+### Verified performances: two landings in CANNONBALL
 
 [Chloe Covell](https://thetrickbook.com/riders/chloe-covell-skateboarding) lands a [kickflip](https://thetrickbook.com/trickipedia/skateboarding/kickflip) down [Wallenberg 4](https://thetrickbook.com/spots/ca/wallenberg-4?id=69c009017e2c70ccfa119a3a) in San Francisco. [Watch from 4:56](https://www.youtube.com/watch?v=Qehgf8ZMiDY&t=296s) in Thrasher's full upload of [CANNONBALL](https://thetrickbook.com/media/couch/cannonball-2026). The first angle shows the rollaway at 4:59. The second starts at 5:00 and shows the board flipping under her feet. [Red Bull's report](https://www.redbull.com/us-en/cannonball-red-bull-thrasher-video) confirms the rider, trick, film and location.
 
-The production directory reached 644 profiles with Covell, Yuto Horigome and Gavin Bottger. All three have film credits. Only Covell's kickflip has a reviewed timestamp in this pilot. The four-page feature is pending release.
+[Yuto Horigome](https://thetrickbook.com/riders/yuto-horigome-skateboarding) lands a **switch tailslide** down the [Staples Center Hubba](https://thetrickbook.com/spots/ca/staples-center-hubba-18-stair?id=69a758ee39cad265ad807dfb) in Los Angeles. [Watch from 28:16](https://www.youtube.com/watch?v=Qehgf8ZMiDY&t=1696s). The front view at 28:27 shows the same central ledge and parallel handrails as the [spot photo](https://findskatespots.com/spots/los-angeles-ca/chick-hearn-court-staples-center-hubba18-stair). [Thrasher](https://www.facebook.com/ThrasherMagazine/videos/1953276732302828/) and Red Bull identify the rider and stance. The card links to [Tailslide](https://thetrickbook.com/trickipedia/skateboarding/tailslide). Switch describes how Horigome performed it.
+
+The production directory reached 644 profiles with Covell, Horigome and Gavin Bottger. All three have film credits. Two performances have reviewed timestamps. [Backend #98](https://github.com/wbaxterh/TB-Backend/pull/98) registers the collection and handles stance. Mobile Chrome showed both cards on the staging film page using responses from the proposed API. Repeat the check against the deployed endpoint before promotion.
 
 **Review rule:** Keep one record per performance. Link the four catalog IDs, exact upload, start time, evidence URL, review status and verification date. Watch the approach, trick and landing. Count a replay from another angle once. Leave the performance date and contest unset unless a source identifies them. A film release date is not a filming date.
 
