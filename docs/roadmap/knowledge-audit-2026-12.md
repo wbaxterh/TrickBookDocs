@@ -30,6 +30,18 @@ Chrome opened all 1,904 film pages. Before repairs, 1,644 primary videos and 30 
 
 Rechecking the other 26 primary failures found 12 missing Red Bull watch pages and players, nine private YouTube videos, two removals and one rights block. These 24 films need authorized replacements. Preserve their credits and check the exact edition, publisher, runtime and access terms before restoring playback. *Shaka* responded again, but playback remains unconfirmed. The Vimeo page for *Transgression* responded while its embedded player returned 404.
 
+### Verified performances: the Wallenberg pilot
+
+[Chloe Covell](https://thetrickbook.com/riders/chloe-covell-skateboarding) lands a [kickflip](https://thetrickbook.com/trickipedia/skateboarding/kickflip) down [Wallenberg 4](https://thetrickbook.com/spots/ca/wallenberg-4?id=69c009017e2c70ccfa119a3a) in San Francisco. [Watch from 4:56](https://www.youtube.com/watch?v=Qehgf8ZMiDY&t=296s) in Thrasher's full upload of [CANNONBALL](https://thetrickbook.com/media/couch/cannonball-2026). The first angle shows the rollaway at 4:59. The second starts at 5:00 and shows the board flipping under her feet. [Red Bull's report](https://www.redbull.com/us-en/cannonball-red-bull-thrasher-video) confirms the rider, trick, film and location.
+
+The production directory reached 644 profiles with Covell, Yuto Horigome and Gavin Bottger. All three have film credits. Only Covell's kickflip has a reviewed timestamp in this pilot. The four-page feature is pending release.
+
+**Review rule:** Keep one record per performance. Link the four catalog IDs, exact upload, start time, evidence URL, review status and verification date. Watch the approach, trick and landing. Count a replay from another angle once. Leave the performance date and contest unset unless a source identifies them. A film release date is not a filming date.
+
+**Release check:** From each of the four pages, follow the other three links and play the timestamp. Hide the card when a spot becomes private, a credit is withdrawn or the authorized upload changes. Keep community submissions separate. One week after release, Wes should check rider referrals from trick pages and reports of incorrect timestamps.
+
+**Next reviews:** Identify the exact spot and footage for Gavin Bottger's boardslide and Yuto Horigome's drop-in. Then repeat the process for BMX and scooter footage. Tom Schaar's 1080 at Woodward West needs a matching public venue and the correct Red Bull footage before linking it to a film.
+
 ### Search discovery
 
 [Website #168](https://github.com/wbaxterh/TrickBookWebsite/pull/168) is live. In mobile Chrome, the Scooter filter returned 24 riders on page one and four more on page two, with no duplicates. *Particle* displayed the unavailable-film message.
