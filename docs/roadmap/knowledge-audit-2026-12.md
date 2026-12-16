@@ -15,6 +15,8 @@ Two batches of seven and ten “Try next” links brought beginner coverage from
 
 The two remaining beginner gaps are Scooter Barspin and Bertslide. Look for a sourced progression within the same sport before linking either one. Across all levels, 198 of 389 tricks have no next step.
 
+All **72 beginner tricks** now have an active tutorial. Six newly featured lessons cover Pop Up, Bottom Turn, BMX Bunny Hop, Manual, 180 and the longboard Coleman Slide. Chrome played all six on staging and production and confirmed their runtimes. The other 66 already had active catalog entries and were not retested in this batch. [Bottom Turn](https://thetrickbook.com/trickipedia/surfing/bottom-turn) now features Tom Whitaker's Surfline lesson in place of an unavailable video. [BMX Manual](https://thetrickbook.com/trickipedia/bmx/manual) starts with Billy Perry's balance lesson before the hop manual variation.
+
 ### The Couch: playback and repairs
 
 Chrome opened all 1,904 film pages. Before repairs, 1,644 primary videos and 30 excerpts started. Another 49 primary options failed or reported that the video was unavailable. The remaining 181 checks were restricted, inconclusive or flagged for runtime review. A successful start means the player decoded frames and advanced, not that someone watched the whole film. The player and the outbound link are separate checks: 1,274 direct YouTube watch requests redirected to Google and could not verify the destination.
@@ -46,7 +48,7 @@ Deploy [backend #96](https://github.com/wbaxterh/TB-Backend/pull/96) before [web
 
 ### Next checks
 
-- Verify instruction for the six beginner tricks without an active tutorial: Pop Up, Bottom Turn, BMX Bunny Hop, Manual, 180 and the longboard Coleman Slide. Check the trick, instructor and playback separately. A clip of a landed trick is not necessarily a lesson.
+- Review the remaining 26 tricks without active tutorials: 13 skateboarding, five surfing, three BMX, three longboarding and two inline. Prioritize BMX 360 and the inline grinds. The same bottom-to-top turn video appears on Aerial, Snap and Tube Ride. Verify trick-specific instruction before featuring it. Keep historical footage separate from lessons.
 - Review the remaining 87 BMX and 346 scooter name matches across multiple films with verified starts. Confirm identity and role separately for each credit.
 
 ## Baseline
