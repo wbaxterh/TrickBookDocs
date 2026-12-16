@@ -28,9 +28,25 @@ Chrome opened all 1,904 film pages. Before repairs, 1,644 primary videos and 30 
 
 Rechecking the other 26 primary failures found 12 missing Red Bull watch pages and players, nine private YouTube videos, two removals and one rights block. These 24 films need authorized replacements. Preserve their credits and check the exact edition, publisher, runtime and access terms before restoring playback. *Shaka* responded again, but playback remains unconfirmed. The Vimeo page for *Transgression* responded while its embedded player returned 404.
 
+### Search discovery
+
+[Website #168](https://github.com/wbaxterh/TrickBookWebsite/pull/168) is live. In mobile Chrome, the Scooter filter returned 24 riders on page one and four more on page two, with no duplicates. *Particle* displayed the unavailable-film message.
+
+The live sitemap listed 2,753 URLs, including 100 film details and no rider, shop or spot details. The proposed sitemap index produced **13,456 distinct URLs** in a local run using public catalog data from December 16. Sitemap inclusion makes a page discoverable. Search engines decide whether to index it.
+
+| Sitemap | URLs in the test | Contents |
+| --- | ---: | --- |
+| Core | 2,653 | Homepage, media directory, events and Trickipedia |
+| Riders | 642 | Directory and 641 published profiles |
+| Films | 1,904 | Published film pages, including historical credits |
+| Shops | 372 | Directory and 371 published shops |
+| Spots | 7,885 | Directory and 7,884 approved public spots |
+
+Deploy [backend #96](https://github.com/wbaxterh/TB-Backend/pull/96) before [website #169](https://github.com/wbaxterh/TrickBookWebsite/pull/169). The new API also accepts the existing slugs for Kevin Bækkel and Mons Røisland. Both returned 404 on the live site and resolved in the read-only test. After release, check both profiles, parse all five public sitemaps, and compare counts with that day's public catalogs. Track crawl errors, indexed URLs and first referrals to credited riders.
+
 ### Next checks
 
-- [Website #167](https://github.com/wbaxterh/TrickBookWebsite/pull/167): verify the Scooter filter and unavailable-film labels after deployment. Watch for empty searches and check that page two shows four new profiles.
+- Verify instruction for the six beginner tricks without an active tutorial: Pop Up, Bottom Turn, BMX Bunny Hop, Manual, 180 and the longboard Coleman Slide. Check the trick, instructor and playback separately. A clip of a landed trick is not necessarily a lesson.
 - Review the remaining 87 BMX and 346 scooter name matches across multiple films with verified starts. Confirm identity and role separately for each credit.
 
 ## Baseline
@@ -98,7 +114,7 @@ Of 21,655 nonempty film credits, 2,210 matched an editorial name or alias after 
 
 ## Weekly review
 
-Measure unique readers who save a trick and log progress within seven days, and distinct credited riders receiving a first referral. Segment by sport, excluding staff and bots. Track reviewed links per editor-hour, import failures, source age, unmatched credits and beginner next-step coverage (53 of 72). Behavioral baselines require private analytics.
+Measure unique readers who save a trick and log progress within seven days, and distinct credited riders receiving a first referral. Segment by sport, excluding staff and bots. Track reviewed links per editor-hour, import failures, source age, unmatched credits and beginner next-step coverage (70 of 72 on December 16, up from 53). Behavioral baselines require private analytics.
 
 Proposed 90-day targets: 1,000 tricks, 2,500 editorial profiles, 3,000 films, 12,000 approved spots, 1,000 shops, ten sports with profiles, 40% credit matching and 95% beginner next-step coverage. Review quality and actual rider use before raising volume.
 
