@@ -9,9 +9,11 @@ sidebar_label: Knowledge audit and backlog
 
 ## Production update: December 16, 2026
 
-The rider directory grew from 558 to 591 profiles. The first batch added 25 surf profiles. Five BMX riders and three scooter riders followed, with individual credits on four films. [Garrett Reynolds](https://thetrickbook.com/riders/garrett-reynolds-bmx), for example, rode and filmed on *District of Cinema*. All 33 profiles are indexed in Kaori. Replaying the imports found no additional inserts.
+The rider directory grew from 558 to **641 profiles**, including 30 BMX and 28 scooter riders. The first 33 additions included 25 surfers, five BMX riders and three scooter riders. [Garrett Reynolds](https://thetrickbook.com/riders/garrett-reynolds-bmx), for example, rode and filmed on *District of Cinema*. The next 50 riders each have two verified credits across a set of 16 films. All 83 additions are indexed in Kaori. Replaying the imports found no additional inserts.
 
-Seven new “Try next” links brought beginner coverage from 53 to 60 of 72 tricks. Twelve beginner tricks still need a next step. Across all levels, 208 of 389 tricks have no next step. Check whether the trick needs a successor before adding one.
+Two batches of seven and ten “Try next” links brought beginner coverage from 53 to **70 of 72 tricks (97.2%)**. For example, BMX riders can now follow Manual → Bunny Hop → 180 → 360. All ten new paths opened the intended trick in mobile-sized Chrome on staging and production. The graph check found no violations.
+
+The two remaining beginner gaps are Scooter Barspin and Bertslide. Look for a sourced progression within the same sport before linking either one. Across all levels, 198 of 389 tricks have no next step.
 
 ### The Couch: playback and repairs
 
@@ -24,7 +26,12 @@ Chrome opened all 1,904 film pages. Before repairs, 1,644 primary videos and 30 
 | External full-film listings | 3 | Fandango at Home requires US sign-in for *Sipping Jetstreams* and *Drive Thru New Zealand*. Nalu TV offers *Many Classic Moments* for rent or purchase. We checked the listings, not playback behind the account or payment step. |
 | Broken backup links removed | 2 | *NOW DAYS* and *The Source* kept their working primary players. These two were outside the 49 primary failures. |
 
-Next: review the other 26 primary failures, including a transient server error on *Shaka*. Check the exact edition, publisher, runtime and access requirements. Keep unavailable films in the catalog for their historical credits. Test both the embedded player and the outbound link before recommending a film. The next rider queue contains 112 BMX and 371 scooter name matches across multiple films with verified starts. Confirm identity and role separately for each credit.
+Rechecking the other 26 primary failures found 12 missing Red Bull watch pages and players, nine private YouTube videos, two removals and one rights block. These 24 films need authorized replacements. Preserve their credits and check the exact edition, publisher, runtime and access terms before restoring playback. *Shaka* responded again, but playback remains unconfirmed. The Vimeo page for *Transgression* responded while its embedded player returned 404.
+
+### Next checks
+
+- [Website #167](https://github.com/wbaxterh/TrickBookWebsite/pull/167): verify the Scooter filter and unavailable-film labels after deployment. Watch for empty searches and check that page two shows four new profiles.
+- Review the remaining 87 BMX and 346 scooter name matches across multiple films with verified starts. Confirm identity and role separately for each credit.
 
 ## Baseline
 
