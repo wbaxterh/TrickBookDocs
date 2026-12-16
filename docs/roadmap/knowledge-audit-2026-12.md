@@ -7,6 +7,25 @@ sidebar_label: Knowledge audit and backlog
 
 **December 15, 2026.** A rider should be able to find a trick, see who does it, find somewhere to practice, save it, and get a sensible next step after landing it. This page tracks the work from the public catalog audit. Check off work after production verification.
 
+## Production update: December 16, 2026
+
+The rider directory grew from 558 to 591 profiles. The first batch added 25 surf profiles. Five BMX riders and three scooter riders followed, with individual credits on four films. [Garrett Reynolds](https://thetrickbook.com/riders/garrett-reynolds-bmx), for example, rode and filmed on *District of Cinema*. All 33 profiles are indexed in Kaori. Replaying the imports found no additional inserts.
+
+Seven new “Try next” links brought beginner coverage from 53 to 60 of 72 tricks. Twelve beginner tricks still need a next step. Across all levels, 208 of 389 tricks have no next step. Check whether the trick needs a successor before adding one.
+
+### The Couch: playback and repairs
+
+Chrome opened all 1,904 film pages. Before repairs, 1,644 primary videos and 30 excerpts started. Another 49 primary options failed or reported that the video was unavailable. The remaining 181 checks were restricted, inconclusive or flagged for runtime review. A successful start means the player decoded frames and advanced, not that someone watched the whole film. The player and the outbound link are separate checks: 1,274 direct YouTube watch requests redirected to Google and could not verify the destination.
+
+| December 16 change | Titles | Verification |
+| --- | ---: | --- |
+| Replacement full film | 1 | [Ride Your F#%king Bike](https://thetrickbook.com/media/couch/ride-your-fking-bike-2017) started in Chrome on staging and production. The player duration matched the 43-minute film. |
+| Official previews | 19 | Players started and matched the expected clip durations. [Momentum](https://thetrickbook.com/media/couch/momentum-1992) now plays Kelly Slater’s 3:41 section. These films still need full-length sources. |
+| External full-film listings | 3 | Fandango at Home requires US sign-in for *Sipping Jetstreams* and *Drive Thru New Zealand*. Nalu TV offers *Many Classic Moments* for rent or purchase. We checked the listings, not playback behind the account or payment step. |
+| Broken backup links removed | 2 | *NOW DAYS* and *The Source* kept their working primary players. These two were outside the 49 primary failures. |
+
+Next: review the other 26 primary failures, including a transient server error on *Shaka*. Check the exact edition, publisher, runtime and access requirements. Keep unavailable films in the catalog for their historical credits. Test both the embedded player and the outbound link before recommending a film. The next rider queue contains 112 BMX and 371 scooter name matches across multiple films with verified starts. Confirm identity and role separately for each credit.
+
 ## Baseline
 
 The public APIs returned 12,482 distinct records across six catalogs. Stats counted 8,211 total spots versus 8,125 approved results. The 2,120 personal trick records, 533 lists and 411 accounts are separate from the encyclopedia.
@@ -55,7 +74,8 @@ The baseline had 1,196 reviewed and 690 published links, all with evidence entri
 
 - [ ] Restore `/trickipedia`, preserve `/tricklist`, list all populated categories, and serve canonical trick content in initial HTML. Verify mobile can browse beyond the default 100 rows.
 - [ ] Add paged public trick, rider, shop, film and spot URLs to sitemaps. Baseline: homepage, 2,254 event-path URLs and 101 media-path URLs. Check a sample of detail links per sport.
-- [ ] Pilot 25 surf profiles, corroborating credited names against primary sources. Include local and emerging riders through organizer and shop nominations. Next: BMX and scooter. Attribute member clips only with consent, independent of editorial identity.
+- [x] Pilot 25 surf profiles and verify the first BMX and scooter credits.
+- [ ] Include local and emerging riders through organizer and shop nominations. Attribute member clips only with consent, independent of editorial identity.
 - [ ] Add sport-specific instruction, techniques and drills, obstacle requirements and suitable practice locations. Start with Pop Up, Bottom Turn, Bunny Hop and beginner scooter gaps.
 - [ ] Model performances with rider, trick, spot, film, timestamp, event, date, evidence and review state. Distinguish a mention from a documented performance. Add structured placements, runs, divisions and scores.
 
