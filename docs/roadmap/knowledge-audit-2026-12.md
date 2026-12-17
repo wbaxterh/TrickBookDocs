@@ -9,7 +9,7 @@ sidebar_label: Knowledge audit and backlog
 
 ## Source coverage: December 17, 2026
 
-Only eight indexed documents mentioned El Toro. The [spot history pilot](/docs/features/ai-companions/knowledge-sources) now checks two Dern Brothers uploads against two distinct public obstacles. The first read-only run returned nine chapter leads. Next: review the footage, resolve rider and trick IDs, and test that a withdrawn source disappears from search. None of the nine leads count as verified landings.
+Only eight indexed documents mentioned El Toro. The [spot history pilot](/docs/features/ai-companions/knowledge-sources) checks two Dern Brothers uploads against two public obstacles. After nine initial chapter leads, a BMX marker brought the total to ten. The [evidence report](/docs/features/ai-companions/knowledge-sources#compare-an-interview-with-the-footage) matched five notes to base trick IDs. All five remain on hold. Next: resolve three rider identities, check original cuts and credits, and review BMX coverage at the 20-stair.
 
 ## Production update: December 16, 2026
 

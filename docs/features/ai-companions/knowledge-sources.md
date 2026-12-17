@@ -40,7 +40,7 @@ flowchart TD
     I --> K[Recheck visibility and cite evidence]
 ```
 
-The video pilot currently ends at research leads. The review and indexing steps below describe the next releases. Existing public results and verified performances use their own publication paths.
+The pilot now matches selected research notes against public catalogs and reports what still needs review. The publication and indexing steps remain planned. Existing public results and verified performances use their own publication paths.
 
 ## Run the El Toro pilot
 
@@ -64,6 +64,26 @@ The first run produced **nine leads** from selected chapters of [Spot History](h
 
 `needs_review` means all metadata checks passed. `incomplete` and a nonzero exit mean at least one source or spot check failed. Inspect `held` before retrying. Each lead has a stable `youtube:videoId:seconds` ID and a content hash. Compare by ID and hash to find corrections. A moved timestamp creates a new ID; retire the old lead after review.
 
+## Compare an interview with the footage
+
+Run `npm run --silent knowledge:evidence > evidence.json` in the backend checkout containing the evidence pilot. The command reads editor-written notes in `knowledge/video-evidence.json`, rechecks the source registry and compares each note with current public records. It does not download transcripts, publish performances or index notes in Atlas.
+
+The second pass added an editorial marker at [38:22](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=2302s) for BMX inside a skateboarding episode. Three of the ten markers now have notes. Seven still need review. The five notes below are **research leads on hold**.
+
+| Rider | Interview or commentary | What to check next |
+| --- | --- | --- |
+| Clive Dixon | [Noseblunt, 8:04](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=484s) | Find the original cut from the session Dixon describes during filming for *Saturdays*. |
+| Clive Dixon | [Nollie entry, 8:38](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=518s) | Check the return visit separately. These leads share a base trick ID but describe different entries. |
+| Nick Merlino | [Interview, 14:02](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=842s) | [Thrasher, 0:55](https://www.youtube.com/watch?v=dUEjtGv2jz0&t=55s) shows the switch ollie sequence. Resolve the rider and catalog cut. Count repeated angles once. |
+| Stevie Churchill | [360, 38:22](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=2302s) | Verify rights for the Demolition promo or locate the original. |
+| Justin Gautreau | [Tailwhip, 38:38](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=2318s) | [Cult Crew, 3:00](https://www.youtube.com/watch?v=hpOFOVA-eaQ&t=180s) is the footage lead. Check the Lil Juice alias. |
+
+Both BMX leads need rider and official cut matches. The public 20-stair record lists skateboarding and scooter. Review BMX coverage on that exact obstacle before changing the spot.
+
+**Adding a note:** give the claim a unique ID, copy the lead ID and `contentHash` into `lead` and `revision`, and record the discussion time in seconds. Keep any supporting upload, publisher and clip time under `clip`. Use the base trick and preserve stance or entry separately. Write a short question identifying the missing evidence.
+
+**Reading the report:** `failures` means the source, revision, citation boundary or catalog check failed. A row with `hold` lists missing or ambiguous matches. A row with `needs_editorial_review` has catalog matches only. `remaining` lists markers without successfully processed notes. A run can complete with every row on hold.
+
 ## Review rules
 
 1. **Register the source.** Record publisher, channel, series, sport, permitted use and original URL. Use public metadata for this pilot. Only process transcripts when permission covers that use. Keep original reporting distinct from commentary that repeats it.
@@ -74,7 +94,7 @@ The first run produced **nine leads** from selected chapters of [Spot History](h
 
 ## Next releases and acceptance checks
 
-- **Evidence review:** record each claim, exact citation, reviewer decision and unresolved question. Replay a batch without creating duplicate claims. Keep these out of the contest-only rider importer.
+- **Evidence review:** persist reviewer decisions against the exact note revision, detect duplicate footage across uploads and reopen changed claims. Keep these out of the contest-only rider importer.
 - **Search integration:** index approved context with timestamp links and live visibility checks. Test the 20-stair against the 22-stair, attempted versus landed, duplicate angles and withdrawn uploads. Require zero private or unreviewed results.
 - **Retrieval evaluation:** compare exact names, semantic results and graph links on the same questions. Track correct citations in the top five results, wrong-obstacle matches and unsupported answers. Use that baseline before considering a database change.
 - **Coverage:** review the remaining playlist, then add original film releases, rider interviews, specialist publications and organizer standings across sports. Track verified additions and corrections per publisher, not just document count.
