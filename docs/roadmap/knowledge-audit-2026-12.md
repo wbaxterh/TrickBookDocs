@@ -50,7 +50,16 @@ The production directory reached **647 profiles** after adding Albrecht, Jared A
 
 The staging record links the rider, film and spot without assigning a Trickipedia trick. The proposed API requires an explicit stair gap and a matching sport. Older clients receive only records with tricks. Local mobile Chrome checks passed using the proposed API responses from staging data. After deploying the gap schema and client, verify all three staging pages, repeat the production dry run and check for duplicates before publishing. Review the spot's city field, which contains the street address.
 
-**Next reviews:** Identify the exact spot and footage for Gavin Bottger's boardslide and Yuto Horigome's drop-in. Check the original upload and rider credit for a BMX landing at El Toro. Tom Schaar's 1080 at Woodward West needs a matching public venue and the correct Red Bull footage before linking it to a film.
+### BMX: two El Toro clips under review
+
+| Rider | Footage | Evidence |
+| --- | --- | --- |
+| Justin Gautreau (Lil Juice) | [Cult Crew, 3:00](https://www.youtube.com/watch?v=hpOFOVA-eaQ&t=180s) | [DIG BMX](https://digbmx.com/videos/cult-lil-juice-battles-el-torro) identifies the tailwhip. The replay at 3:04 and front view at 3:10 show the same landing. |
+| Stevie Churchill | [ONSOMESHIT, 0:46](https://www.youtube.com/watch?v=0BvbedBPxo4&t=46s) | The publisher credits a 360. The earlier stairs are a different set. The truckdriver was an attempt. Confirm permission for the Demolition promo before listing it. |
+
+Both timestamp links played in Chrome. Neither landing is published. The El Toro High School 20 Stair record lists skateboarding and scooter. Review the BMX classification, match each rider to a profile and check both uploads against the film catalog before importing. Leave the landing dates blank.
+
+**Next reviews:** Identify the exact spot and footage for Gavin Bottger's boardslide and Yuto Horigome's drop-in. Tom Schaar's 1080 at Woodward West needs a matching public venue and the correct Red Bull footage before linking it to a film.
 
 ### Search discovery
 
