@@ -36,13 +36,21 @@ Rechecking the other 26 primary failures found 12 missing Red Bull watch pages a
 
 [Yuto Horigome](https://thetrickbook.com/riders/yuto-horigome-skateboarding) lands a **switch tailslide** down the [Staples Center Hubba](https://thetrickbook.com/spots/ca/staples-center-hubba-18-stair?id=69a758ee39cad265ad807dfb) in Los Angeles. [Watch from 28:16](https://www.youtube.com/watch?v=Qehgf8ZMiDY&t=1696s). The front view at 28:27 shows the same central ledge and parallel handrails as the [spot photo](https://findskatespots.com/spots/los-angeles-ca/chick-hearn-court-staples-center-hubba18-stair). [Thrasher](https://www.facebook.com/ThrasherMagazine/videos/1953276732302828/) and Red Bull identify the rider and stance. The card links to [Tailslide](https://thetrickbook.com/trickipedia/skateboarding/tailslide). Switch describes how Horigome performed it.
 
-The production directory reached 644 profiles with Covell, Horigome and Gavin Bottger. All three have film credits. Two performances have reviewed timestamps. [Backend #98](https://github.com/wbaxterh/TB-Backend/pull/98) registers the collection and handles stance. Mobile Chrome showed both cards on the staging film page using responses from the proposed API. Repeat the check against the deployed endpoint before promotion.
+Both records resolved through all eight lookups on the deployed staging API. At 390px, Chrome showed both film cards, the correct timestamps and the links between each rider, trick, spot and film. Promote [backend #99](https://github.com/wbaxterh/TB-Backend/pull/99) before [website #171](https://github.com/wbaxterh/TrickBookWebsite/pull/171).
 
 **Review rule:** Keep one record per performance. Link the four catalog IDs, exact upload, start time, evidence URL, review status and verification date. Watch the approach, trick and landing. Count a replay from another angle once. Leave the performance date and contest unset unless a source identifies them. A film release date is not a filming date.
 
 **Release check:** From each of the four pages, follow the other three links and play the timestamp. Hide the card when a spot becomes private, a credit is withdrawn or the authorized upload changes. Keep community submissions separate. One week after release, Wes should check rider referrals from trick pages and reports of incorrect timestamps.
 
-**Next reviews:** Identify the exact spot and footage for Gavin Bottger's boardslide and Yuto Horigome's drop-in. Then repeat the process for BMX and scooter footage. Tom Schaar's 1080 at Woodward West needs a matching public venue and the correct Red Bull footage before linking it to a film.
+### Scooter: the Lyon 25 landing
+
+[Kristian Albrecht](https://thetrickbook.com/riders/kristian-albrecht-scooter) cleared the Lyon 25 on June 23, 2024. [Watch from 14:22](https://www.youtube.com/watch?v=L8WbYfC6p6w&t=862s) in *The 7 Year LYON 25 Battle*. [OHLAY dates the landing](https://www.youtube.com/watch?v=GN4DdVNEg4A) and [Prime Scootering confirms the rider](https://www.youtube.com/watch?v=-TUoj6BMmpY). The film shows the approach, jump and rollaway. The whip to lipslide mentioned later is a separate performance.
+
+The production directory reached **647 profiles** after adding Albrecht, Jared Adelson and Eden Gagliano. Adelson supplied archive footage and an interview. Gagliano gave an interview. Neither receives credit for Albrecht's landing.
+
+The staging record links the rider, film and spot without assigning a Trickipedia trick. The proposed API requires an explicit stair gap and a matching sport. Older clients receive only records with tricks. Local mobile Chrome checks passed using the proposed API responses from staging data. After deploying the gap schema and client, verify all three staging pages, repeat the production dry run and check for duplicates before publishing. Review the spot's city field, which contains the street address.
+
+**Next reviews:** Identify the exact spot and footage for Gavin Bottger's boardslide and Yuto Horigome's drop-in. Check the original upload and rider credit for a BMX landing at El Toro. Tom Schaar's 1080 at Woodward West needs a matching public venue and the correct Red Bull footage before linking it to a film.
 
 ### Search discovery
 
