@@ -25,7 +25,7 @@ flowchart TB
     end
 
     subgraph AI["AI Services"]
-        KaoriBot[Kaori Bot Server<br/>ElizaOS + Tools<br/>Port 3001]
+        KaoriBot[In-process companion engine<br/>Tools and retrieval]
         OpenRouter[OpenRouter API<br/>Gemini 2.0 Flash]
         KithVoice[Kith Voice<br/>ElevenLabs TTS<br/>Port 3040]
     end
@@ -37,7 +37,7 @@ flowchart TB
 
     subgraph Services
         MongoDB[(MongoDB<br/>Atlas)]
-        Postgres[(PostgreSQL<br/>pgvector RAG)]
+        AtlasSearch[Atlas Vector Search]
         S3[(AWS S3<br/>Images)]
         Bunny[Bunny.net<br/>Video CDN]
         Stripe[Stripe<br/>Payments]
@@ -60,11 +60,10 @@ flowchart TB
     API --> KaoriBot
     KaoriBot --> OpenRouter
     KaoriBot --> MongoDB
-    KaoriBot --> Postgres
+    KaoriBot --> AtlasSearch
     API --> KithVoice
 
     API --> MongoDB
-    API --> Postgres
     API --> S3
     API --> Bunny
     API --> Stripe
@@ -124,13 +123,13 @@ Express.js REST API with Socket.IO for real-time features. Handles all business 
 
 ### Kaori AI Services
 
-The AI companion layer consists of three services that work together to provide conversational, tool-augmented interactions. See [Kaori Architecture](/docs/architecture/kaori) for a deep dive.
+Registered companions use the backend response engine, model routing and voice services. See [Kaori Architecture](/docs/architecture/kaori) for the migration history.
 
-**Kaori Bot Server (Port 3001):**
-- ElizaOS-based agent with a defined character and personality
+**Companion response engine:**
+- Registry-defined character and personality
 - Tool-calling loop: searches spots, queries trickipedia, reads user tricklists, remembers user info
 - Relationship tracking via `companion_profiles` (adjusts tone based on friendship stage)
-- RAG context injection from PostgreSQL (boardsport knowledge base)
+- Knowledge retrieval from MongoDB Atlas using keyword and vector search
 
 **OpenRouter API:**
 - Routes LLM requests to Gemini 2.0 Flash
@@ -151,11 +150,7 @@ WebSocket server providing real-time features via namespaces.
 
 ### Databases
 
-TrickBook uses a dual-database architecture: MongoDB for application data and PostgreSQL for vector search (RAG).
-
-:::tip[Dual-database rationale]
-MongoDB handles all transactional application data (users, tricks, spots, feed, messages). PostgreSQL with pgvector provides embedding-based semantic search for the Kaori AI knowledge base, which requires vector similarity queries that MongoDB does not natively support.
-:::
+MongoDB Atlas stores the application records and Kaori's search documents. The application records determine what is public, even when the search index still contains an older copy.
 
 #### MongoDB Atlas
 
@@ -182,13 +177,9 @@ Cloud-hosted MongoDB database storing all application data.
 - `categories` -- Trick categories
 - `expoPushTokens` -- Push notification tokens
 
-#### PostgreSQL (pgvector)
+#### Atlas Vector Search
 
-Vector database for Kaori's retrieval-augmented generation (RAG) pipeline.
-
-**Tables:**
-- Boardsport knowledge embeddings (magazine articles, trick guides, culture content)
-- Queried at chat time to inject relevant context into Kaori's system prompt
+Kaori combines keyword matches with `$vectorSearch` on `kaori_knowledge_chunks` using `kaori_vector_index`. See [Knowledge sources and spot history](/docs/features/ai-companions/knowledge-sources) for the production inventory, review rules and El Toro pilot.
 
 ### AWS S3
 
