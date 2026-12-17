@@ -76,6 +76,14 @@ node --test scripts/careers/research.test.cjs
 
 **Next sources:** prioritize official Street League finals and World Skate results, then UCI for BMX and mountain biking, FIS for snow sports, WSL and ISA for surfing, World Skate and FISE for scooter and inline, and IWWF for wakeboarding. Track missing series and corrections separately from the number of records added.
 
+#### Preparing a Dot review
+
+Run `npm run --silent riders:review | Set-Content -Encoding UTF8 review.json` in the website checkout with Chrome installed. The job reads public profiles and follows existing X Games athlete links. It writes no database records. If the exit code is nonzero or the report says `incomplete`, check the failures before handing off the batch.
+
+On December 17 the job checked 158 rows for 12 linked riders. It found 97 duplicates, seven possible matches, 38 held rows and **16 candidates**. The prior 92-candidate file missed duplicates when years, sponsors and abbreviations changed. Use the new report. Ask Dot to compare the candidates with organizer results and existing profile highlights. A candidate still needs review. Check for missing host cities and distinguish qualifying positions from final results. Keep ambiguous disciplines and 99th-place labels on hold.
+
+The first two highlights came from existing results: [Iris Pham's Aspen Street Style gold](https://www.xgames.com/events/aspen-2025/) and [Shaun White's perfect SuperPipe victory lap](https://www.usskiandsnowboard.org/news/white-nails-perfect-gold-superpipe-run). The `scripts/careers/aspen.json` example uses the existing event names to keep both highlights tied to their original results.
+
 ### BMX: two El Toro clips under review
 
 | Rider | Footage | Evidence |
