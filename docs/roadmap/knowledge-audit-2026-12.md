@@ -50,6 +50,32 @@ The production directory reached **647 profiles** after adding Albrecht, Jared A
 
 The staging record links the rider, film and spot without assigning a Trickipedia trick. The proposed API requires an explicit stair gap and a matching sport. Older clients receive only records with tricks. Local mobile Chrome checks passed using the proposed API responses from staging data. After deploying the gap schema and client, verify all three staging pages, repeat the production dry run and check for duplicates before publishing. Review the spot's city field, which contains the street address.
 
+### Rider careers: results, footage and missing sources
+
+The first pass found 259 of 647 profiles with neither results nor highlights. Another 188 had contest history but no notable results, so the website showed no placements for those riders. These are coverage gaps. Some riders build careers through film parts, street skating or exploration without entering contests.
+
+The December 17 UTC pilot added **37 sourced results**. [Yuto Horigome](https://thetrickbook.com/riders/yuto-horigome-skateboarding) has 17, including the Rome world title and both Olympic street golds. [Chloe Covell](https://thetrickbook.com/riders/chloe-covell-skateboarding) has 20, including her Street League wins in Tokyo and Sydney. Five highlights per rider are visible on the existing site. The full history and trick descriptions passed local mobile checks against staging data. A repeat production read proposed no additions. **257 profiles** still lack recorded results.
+
+Use individual rows from the [Horigome](https://www.xgames.com/athletes/yuto-horigome/) and [Covell](https://www.xgames.com/athletes/chloe-covell/) X Games histories. Headline totals and old biographies can disagree. Hold the two Horigome rows without explicit sport labels. [World Skate](https://www.worldskate.org/skateboarding/news-skateboarding/3362-first-ever-olympic-street-finalist-contest-recap.html), [NBC Olympics](https://www.nbcolympics.com/news/japans-horigome-defends-skateboard-street-gold-usas-huston-jagger-win-silver-bronze) and the [Australian Olympic Committee](https://www.olympics.com.au/olympians/chloe-covell/) supply context for specific results and tricks. Keep Tokyo 2020 as the edition and 2021 as the year it took place.
+
+#### Repeat the career review
+
+From the website checkout with dependencies and Chrome installed, run:
+
+```powershell
+node scripts/rider-careers.cjs --audit | Set-Content -Encoding UTF8 career-queue.json
+node scripts/rider-careers.cjs scripts/careers/street.json | Set-Content -Encoding UTF8 review.json
+node --test scripts/careers/research.test.cjs
+```
+
+1. Start with `career-queue.json`. Review the rider's name, sport, aliases, existing links and credits. A missing field is a research lead, never a reason to invent a result. Route claimed profiles and conflicting identities to manual review.
+2. Copy the street example into a new batch with a unique ID and at most 15 riders. Use the X Games athlete handle only after confirming the athlete page. The audit found 12 linked handles across skateboarding and snowboarding. The script reads those tables when supplied a handle. Other sources require editorial review and explicit `sources` and `events` entries. Omit `xgames` when it does not apply.
+3. Check each organizer's final results by year, stop, division and discipline. Include the discipline in the contest name. Keep qualifying rounds, individual trick scores, season standings and finals separate. Mark `medal: true` on a non-X Games highlight only when the source awards medals. Check spelling variants against existing events before accepting additions.
+4. Review filmographies, team catalogs, interviews and original footage as a separate pass. Record who rode, filmed or gave an interview. A reported trick can support a highlight. Only a reviewed landing with the correct upload, timestamp, rider and public spot belongs in verified performances. Check noncompetitive riders for contributions and influential parts instead of ranking them by missing podiums.
+5. Inspect `review` for held rows. Compare proposed additions to both existing arrays, resolve conflicts and remove unsupported entries. Pass only the reviewed `batchId` and `riders` to the backend `scripts/enrich-editorial-riders.js`. Require matching staging preview and apply, API and mobile checks, production preview and apply, then a replay with zero changes. Preserve bios, claimed accounts and existing credits.
+
+**Next sources:** prioritize official Street League finals and World Skate results, then UCI for BMX and mountain biking, FIS for snow sports, WSL and ISA for surfing, World Skate and FISE for scooter and inline, and IWWF for wakeboarding. Track missing series and corrections separately from the number of records added.
+
 ### BMX: two El Toro clips under review
 
 | Rider | Footage | Evidence |
