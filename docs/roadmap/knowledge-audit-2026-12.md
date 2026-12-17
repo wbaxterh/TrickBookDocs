@@ -7,6 +7,10 @@ sidebar_label: Knowledge audit and backlog
 
 **December 15, 2026.** A rider should be able to find a trick, see who does it, find somewhere to practice, save it, and get a sensible next step after landing it. This page tracks the work from the public catalog audit. Check off work after production verification.
 
+## Source coverage: December 17, 2026
+
+Only eight indexed documents mentioned El Toro. The [spot history pilot](/docs/features/ai-companions/knowledge-sources) now checks two Dern Brothers uploads against two distinct public obstacles. The first read-only run returned nine chapter leads. Next: review the footage, resolve rider and trick IDs, and test that a withdrawn source disappears from search. None of the nine leads count as verified landings.
+
 ## Production update: December 16, 2026
 
 The rider directory grew from 558 to **641 profiles**, including 30 BMX and 28 scooter riders. The first 33 additions included 25 surfers, five BMX riders and three scooter riders. [Garrett Reynolds](https://thetrickbook.com/riders/garrett-reynolds-bmx), for example, rode and filmed on *District of Cinema*. The next 50 riders each have two verified credits across a set of 16 films. All 83 additions are indexed in Kaori. Replaying the imports found no additional inserts.
