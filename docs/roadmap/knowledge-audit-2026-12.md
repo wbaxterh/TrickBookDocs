@@ -11,7 +11,9 @@ sidebar_label: Knowledge audit and backlog
 
 Staging now includes Nick Merlino's switch ollie and Justin Gautreau's BMX tailwhip. Each has a short edit, rider credit and timestamped record. The candidate API returned both performances through their rider, spot, trick and edit lookups. Replaying the batch proposed zero changes. The mobile check used staging videos and captured candidate API responses.
 
-Before publication, verify the deployed route and web pages. Keep Stevie Churchill's repost on hold pending authorization. See the [evidence table](/docs/features/ai-companions/knowledge-sources#compare-an-interview-with-the-footage) for the exact uploads.
+The deployed staging API passed all eight checks. Mobile Chrome showed the correct timestamp links on the two rider pages, two trick pages, two edits and shared spot page. Both edits use video metadata and link to their publishers.
+
+Thrasher's *El Toro Relapse* shows Clive Dixon's two sessions. A staging transaction tested one credit and two dated performances across all four lookups, then rolled back. Deploy nollie entry support before saving those records so the return doesn't appear as another ordinary noseblunt. Keep Stevie Churchill's repost on hold pending authorization. See the [evidence table](/docs/features/ai-companions/knowledge-sources#compare-an-interview-with-the-footage) for timestamps and date cards.
 
 ## Source coverage: December 17, 2026
 
