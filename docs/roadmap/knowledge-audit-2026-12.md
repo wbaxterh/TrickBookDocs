@@ -9,7 +9,11 @@ sidebar_label: Knowledge audit and backlog
 
 ## Source coverage: December 17, 2026
 
-Only eight indexed documents mentioned El Toro. The [spot history pilot](/docs/features/ai-companions/knowledge-sources) checks two Dern Brothers uploads against two public obstacles. After nine initial chapter leads, a BMX marker brought the total to ten. The [evidence report](/docs/features/ai-companions/knowledge-sources#compare-an-interview-with-the-footage) matched five notes to base trick IDs. All five remain on hold. Next: resolve three rider identities, check original cuts and credits, and review BMX coverage at the 20-stair.
+Only eight indexed documents mentioned El Toro at the initial check. The [spot history pilot](/docs/features/ai-companions/knowledge-sources) checks two Dern Brothers uploads against two public obstacles. After nine initial chapter leads, a BMX marker brought the total to ten.
+
+The public directory reached **650 riders**. [Nick Merlino](https://thetrickbook.com/riders/nick-merlino-skateboarding) links to *True Blue* and *Souvenir*. [Stevie Churchill](https://thetrickbook.com/riders/stevie-churchill-bmx) links to *DOMINO* and *Midnight Creatures*. [Justin Gautreau](https://thetrickbook.com/riders/justin-gautreau-bmx) also appears under the alias Lil Juice. His Cult Crew video is a source, not a catalog credit.
+
+The staging and production checks confirmed all three pages and four two-way credits. Kaori indexed the three profiles. Replaying the batch found zero additional riders. The [evidence report](/docs/features/ai-companions/knowledge-sources#compare-an-interview-with-the-footage) matched rider and base trick IDs for all five notes. All five remain on hold for footage and catalog review.
 
 ## Production update: December 16, 2026
 
@@ -95,7 +99,7 @@ The first two highlights came from existing results: [Iris Pham's Aspen Street S
 | Justin Gautreau (Lil Juice) | [Cult Crew, 3:00](https://www.youtube.com/watch?v=hpOFOVA-eaQ&t=180s) | [DIG BMX](https://digbmx.com/videos/cult-lil-juice-battles-el-torro) identifies the tailwhip. The replay at 3:04 and front view at 3:10 show the same landing. |
 | Stevie Churchill | [ONSOMESHIT, 0:46](https://www.youtube.com/watch?v=0BvbedBPxo4&t=46s) | The publisher credits a 360. The earlier stairs are a different set. The truckdriver was an attempt. Confirm permission for the Demolition promo before listing it. |
 
-Both timestamp links played in Chrome. Neither landing is published. The El Toro High School 20 Stair record lists skateboarding and scooter. Review the BMX classification, match each rider to a profile and check both uploads against the film catalog before importing. Leave the landing dates blank.
+Both timestamp links played in Chrome. Neither landing is published. The El Toro High School 20 Stair record lists skateboarding and scooter. Review the BMX classification and check both uploads against the film catalog before importing. Leave the landing dates blank.
 
 **Next reviews:** Identify the exact spot and footage for Gavin Bottger's boardslide and Yuto Horigome's drop-in. Tom Schaar's 1080 at Woodward West needs a matching public venue and the correct Red Bull footage before linking it to a film.
 

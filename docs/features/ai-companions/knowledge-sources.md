@@ -74,11 +74,11 @@ The second pass added an editorial marker at [38:22](https://www.youtube.com/wat
 | --- | --- | --- |
 | Clive Dixon | [Noseblunt, 8:04](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=484s) | Find the original cut from the session Dixon describes during filming for *Saturdays*. |
 | Clive Dixon | [Nollie entry, 8:38](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=518s) | Check the return visit separately. These leads share a base trick ID but describe different entries. |
-| Nick Merlino | [Interview, 14:02](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=842s) | [Thrasher, 0:55](https://www.youtube.com/watch?v=dUEjtGv2jz0&t=55s) shows the switch ollie sequence. Resolve the rider and catalog cut. Count repeated angles once. |
+| Nick Merlino | [Interview, 14:02](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=842s) | [Thrasher, 0:55](https://www.youtube.com/watch?v=dUEjtGv2jz0&t=55s) shows the switch ollie sequence. Match the exact upload to a catalog cut. Count repeated angles once. |
 | Stevie Churchill | [360, 38:22](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=2302s) | Verify rights for the Demolition promo or locate the original. |
-| Justin Gautreau | [Tailwhip, 38:38](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=2318s) | [Cult Crew, 3:00](https://www.youtube.com/watch?v=hpOFOVA-eaQ&t=180s) is the footage lead. Check the Lil Juice alias. |
+| Justin Gautreau | [Tailwhip, 38:38](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=2318s) | [Cult Crew, 3:00](https://www.youtube.com/watch?v=hpOFOVA-eaQ&t=180s) is the footage lead. Match the exact cut and rider credit. |
 
-Both BMX leads need rider and official cut matches. The public 20-stair record lists skateboarding and scooter. Review BMX coverage on that exact obstacle before changing the spot.
+All five notes now match public rider and trick IDs. Both BMX leads still need official cut matches. The public 20-stair record lists skateboarding and scooter. Review BMX coverage on that exact obstacle before changing the spot.
 
 **Adding a note:** give the claim a unique ID, copy the lead ID and `contentHash` into `lead` and `revision`, and record the discussion time in seconds. Keep any supporting upload, publisher and clip time under `clip`. Use the base trick and preserve stance or entry separately. Write a short question identifying the missing evidence.
 
