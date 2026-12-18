@@ -7,6 +7,12 @@ sidebar_label: Knowledge audit and backlog
 
 **December 15, 2026.** A rider should be able to find a trick, see who does it, find somewhere to practice, save it, and get a sensible next step after landing it. This page tracks the work from the public catalog audit. Check off work after production verification.
 
+## El Toro staging check: December 18, 2026
+
+Staging now includes Nick Merlino's switch ollie and Justin Gautreau's BMX tailwhip. Each has a short edit, rider credit and timestamped record. The candidate API returned both performances through their rider, spot, trick and edit lookups. Replaying the batch proposed zero changes. The mobile check used staging videos and captured candidate API responses.
+
+Before publication, verify the deployed route and web pages. Keep Stevie Churchill's repost on hold pending authorization. See the [evidence table](/docs/features/ai-companions/knowledge-sources#compare-an-interview-with-the-footage) for the exact uploads.
+
 ## Source coverage: December 17, 2026
 
 Only eight indexed documents mentioned El Toro at the initial check. The [spot history pilot](/docs/features/ai-companions/knowledge-sources) checks two Dern Brothers uploads against two public obstacles. After nine initial chapter leads, a BMX marker brought the total to ten.
@@ -99,7 +105,7 @@ The first two highlights came from existing results: [Iris Pham's Aspen Street S
 | Justin Gautreau (Lil Juice) | [Cult Crew, 3:00](https://www.youtube.com/watch?v=hpOFOVA-eaQ&t=180s) | [DIG BMX](https://digbmx.com/videos/cult-lil-juice-battles-el-torro) identifies the tailwhip. The replay at 3:04 and front view at 3:10 show the same landing. |
 | Stevie Churchill | [ONSOMESHIT, 0:46](https://www.youtube.com/watch?v=0BvbedBPxo4&t=46s) | The publisher credits a 360. The earlier stairs are a different set. The truckdriver was an attempt. Confirm permission for the Demolition promo before listing it. |
 
-Both timestamp links played in Chrome. Neither landing is published. The El Toro High School 20 Stair record lists skateboarding and scooter. Review the BMX classification and check both uploads against the film catalog before importing. Leave the landing dates blank.
+Both timestamp links played in Chrome. Neither landing is published in production. The staging 20-stair record adds BMX alongside skateboarding and scooter based on the Cult Crew footage and DIG report. Leave the landing dates blank.
 
 **Next reviews:** Identify the exact spot and footage for Gavin Bottger's boardslide and Yuto Horigome's drop-in. Tom Schaar's 1080 at Woodward West needs a matching public venue and the correct Red Bull footage before linking it to a film.
 
