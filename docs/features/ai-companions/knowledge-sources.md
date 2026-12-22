@@ -72,13 +72,15 @@ The second pass added an editorial marker at [38:22](https://www.youtube.com/wat
 
 | Rider | Interview or commentary | What to check next |
 | --- | --- | --- |
-| Clive Dixon | [Noseblunt, 8:04](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=484s) | Find the original cut from the session Dixon describes during filming for *Saturdays*. |
-| Clive Dixon | [Nollie entry, 8:38](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=518s) | Check the return visit separately. These leads share a base trick ID but describe different entries. |
+| Clive Dixon | [Noseblunt, 8:04](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=484s) | Thrasher opens *El Toro Relapse* with the [August 16, 2017 date card](https://www.youtube.com/watch?v=nswICjA4ZYg&t=14s) and [noseblunt at 0:17](https://www.youtube.com/watch?v=nswICjA4ZYg&t=17s). |
+| Clive Dixon | [Nollie entry, 8:38](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=518s) | The [March 18, 2018 date card](https://www.youtube.com/watch?v=nswICjA4ZYg&t=36s) introduces the return. Use the [nollie noseblunt at 3:19](https://www.youtube.com/watch?v=nswICjA4ZYg&t=199s). The angle at 3:30 repeats the make. |
 | Nick Merlino | [Interview, 14:02](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=842s) | Staged: [Thrasher, 0:55](https://www.youtube.com/watch?v=dUEjtGv2jz0&t=55s) shows the switch ollie. Count repeated angles once. |
 | Stevie Churchill | [360, 38:22](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=2302s) | Verify rights for the Demolition promo or locate the original. |
 | Justin Gautreau | [Tailwhip, 38:38](https://www.youtube.com/watch?v=HkQeMZ08Rzs&t=2318s) | Staged: [Cult Crew, 3:00](https://www.youtube.com/watch?v=hpOFOVA-eaQ&t=180s). [DIG BMX](https://digbmx.com/videos/cult-lil-juice-battles-el-torro) corroborates the rider and trick. |
 
 All five notes match public rider and trick IDs. The staging pilot adds BMX to the High School 20 Stair only. The Tennis Courts 22 Stair Rail and park ledge are different obstacles.
+
+**Two sessions in one edit:** Dixon's sessions share one rider credit, one upload and the same Noseblunt Slide ID. The return has `entry: nollie`. Keep a separate `clip.dateCard` citation for each reported date. The [publisher's description](https://www.thrashermagazine.com/articles/videos/clive-dixon-s-el-toro-relapse-video) distinguishes the visits. Neither date comes from the upload date. Both records still need a permanent catalog match.
 
 **Short edits:** Keep complete publisher edits in `couch_videos` as `type: edit`, separate from the full-film catalog. The evidence checker reads both catalogs. An edit requires a public slug, available status, matching spot sport, rider credit, and an official free watch option for that exact upload. A trailer, repost without confirmed rights or interview timestamp cannot stand in for a reviewed cut. The video release year is not the landing date.
 
