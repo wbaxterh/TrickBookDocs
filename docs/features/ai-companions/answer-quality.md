@@ -48,6 +48,8 @@ The scorer checks fact patterns and exact links. A complete response needs every
 
 ## Contest discovery
 
+The [Kaori Coach preview](/docs/features/ai-companions/kaori-coach) uses a separate coaching benchmark and reads scheduled events from the calendar. Discovery candidates do not appear in practice plans.
+
 `npm run --silent events:discover` compares public organizer and partner pages with the paginated TrickBook calendar. The December 22 run returned 18 rows: eight for review, four already listed, four past and two held. The proposed `Contest discovery` workflow produces a `contest-review` artifact at 09:37 UTC daily once on the default branch. It needs no database credentials. Each source has a link limit, health record and independent failure handling.
 
 | Source | What to check |
@@ -62,3 +64,14 @@ The scorer checks fact patterns and exact links. A complete response needs every
 `listed` means the source URL and local dates match a scheduled or ongoing row. Check `reconcile` and `possible duplicate` against venue, season and discipline before adding anything. A `review` label is a lead, not proof that the event is missing. Check status, local time, exact venue, eligibility, registration and official links before publication. Keep `hold` rows out of the calendar and inspect failed feeds rather than interpreting them as empty.
 
 The existing daily importer still handles X Games, The Boardr, a curated official list and premieres. Its most recent log showed 29 fetched and 25 upserted, with four BMX slug collisions. Resolve those identities separately before retrying writes. The discovery workflow only produces evidence for review.
+
+### December 22 follow-up
+
+The four BMX records had corrected dates or venues under the original public slugs. Their official source IDs still matched. A read-only replay of the [identity guard](https://github.com/wbaxterh/TB-Backend/pull/111) held all four and allowed the other two official editions through.
+
+Source review found 18 prospective listings with no apparent match across 693 upcoming records: the eight discovery leads, two X Games corrections and eight regional rail jams. These are pending editorial review and publication.
+
+- Use [Snowbird's announcement](https://www.snowbird.com/community/press-releases/freeride-world-tour/) for the Utah weather window of March 16–22, 2027. The exact competition day is pending.
+- The [X Games league announcement](https://www.xgames.com/news/moonpay-x-games-league-goes-global-for-inaugural-winter-season-with-three-stops-across-north-america-and-europe/) confirms Calgary and Ruka despite reused page headings.
+- Regional registration pages include [Mount Southington](https://liveheats.com/events/586754), [Heavenly](https://liveheats.com/events/581243), [Sugar Bowl](https://liveheats.com/events/581607), [Buttermilk](https://liveheats.com/events/583789), [Sierra-at-Tahoe](https://liveheats.com/events/589196) and [Woodward Park City](https://liveheats.com/events/588503). Recheck registration before recommending entry.
+- [Swampfest](https://florideahswampfest.com/) advertises March 11–14. The Boardr and TrickBook end March 13. Confirm Sunday programming before changing the existing listing.

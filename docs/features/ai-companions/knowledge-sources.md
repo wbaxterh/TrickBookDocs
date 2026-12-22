@@ -11,6 +11,8 @@ sidebar_label: Knowledge sources
 
 The [Kaori answer quality and contest coverage report](/docs/features/ai-companions/answer-quality) compares the current assistant with a proposed retrieval change and four models accessed through OpenRouter.
 
+**December 22 review:** [DIG BMX's El Toro documentary](https://digbmx.com/videos/hallowed-ground-episode-2-el-toro) identifies a [Stevie Churchill chapter at 8:33](https://www.youtube.com/watch?v=tVOsnyo5ZUM&t=513s). This is a navigation cue. The repost reports a 360 and an unsuccessful truckdriver. Neither gets a new performance credit without continuous footage establishing the outcome and an authorized cut. The historical review also surfaced 20 TransWorld claims. Fifteen references returned video metadata; none of those checks establishes a landing.
+
 The production Atlas index `kaori_vector_index` was queryable and returned a vector match during the December 17 check. `kaori_knowledge_chunks` uses 384-dimensional `Xenova/all-MiniLM-L6-v2` embeddings. The backend combines keyword and vector matches, removes duplicates and checks current source visibility before returning results.
 
 | Indexed source | Documents |
