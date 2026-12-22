@@ -71,6 +71,8 @@ The four BMX records had corrected dates or venues under the original public slu
 
 Source review found 18 prospective listings with no apparent match across 693 upcoming records: the eight discovery leads, two X Games corrections and eight regional rail jams. These are pending editorial review and publication.
 
+An additional normalized comparison against all 1,177 production records found no exact title, slug, alias, source or registration URL match. Staging returned zero events on December 22. Use a reviewed staging fixture before testing event suggestions there. An empty staging response does not validate calendar coverage.
+
 - Use [Snowbird's announcement](https://www.snowbird.com/community/press-releases/freeride-world-tour/) for the Utah weather window of March 16–22, 2027. The exact competition day is pending.
 - The [X Games league announcement](https://www.xgames.com/news/moonpay-x-games-league-goes-global-for-inaugural-winter-season-with-three-stops-across-north-america-and-europe/) confirms Calgary and Ruka despite reused page headings.
 - Regional registration pages include [Mount Southington](https://liveheats.com/events/586754), [Heavenly](https://liveheats.com/events/581243), [Sugar Bowl](https://liveheats.com/events/581607), [Buttermilk](https://liveheats.com/events/583789), [Sierra-at-Tahoe](https://liveheats.com/events/589196) and [Woodward Park City](https://liveheats.com/events/588503). Recheck registration before recommending entry.
