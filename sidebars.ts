@@ -110,6 +110,7 @@ const sidebars: SidebarsConfig = {
             'features/ai-companions/motion-pipeline',
             'features/ai-companions/rag-and-tools',
             'features/ai-companions/knowledge-sources',
+            'features/ai-companions/answer-quality',
           ],
         },
         'features/notifications',
