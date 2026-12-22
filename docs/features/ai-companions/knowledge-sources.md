@@ -9,6 +9,8 @@ sidebar_label: Knowledge sources
 
 ## What is live
 
+The [Kaori answer quality and contest coverage report](/docs/features/ai-companions/answer-quality) compares the current assistant with a proposed retrieval change and four models accessed through OpenRouter.
+
 The production Atlas index `kaori_vector_index` was queryable and returned a vector match during the December 17 check. `kaori_knowledge_chunks` uses 384-dimensional `Xenova/all-MiniLM-L6-v2` embeddings. The backend combines keyword and vector matches, removes duplicates and checks current source visibility before returning results.
 
 | Indexed source | Documents |
