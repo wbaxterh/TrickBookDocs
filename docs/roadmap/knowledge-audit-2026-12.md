@@ -7,13 +7,19 @@ sidebar_label: Knowledge audit and backlog
 
 **December 15, 2026.** A rider should be able to find a trick, see who does it, find somewhere to practice, save it, and get a sensible next step after landing it. This page tracks the work from the public catalog audit. Check off work after production verification.
 
-## El Toro staging check: December 18, 2026
+## El Toro release: December 22, 2026
+
+The [public 20-stair API](https://api.thetrickbook.com/api/performances/spot/69a75fdb39cad265ad8082a1?include=landings) returns four performances: Nick Merlino's switch ollie, Justin Gautreau's tailwhip and Clive Dixon's two noseblunt sessions. One transaction added three edits, three rider credits, four performance records and BMX with a DIG citation on the 20-stair. Replay proposed zero changes.
+
+All 16 rider, trick, edit and spot lookups matched staging. Mobile Chrome showed the expected timestamp and source links on ten production pages. Stevie Churchill's 360 still needs an authorized cut. Seven markers remain for review. The public performance API and Kaori's vector index are separate: timestamp retrieval still needs its own indexing and withdrawal checks.
+
+### El Toro staging check: December 18, 2026
 
 Staging now includes Nick Merlino's switch ollie and Justin Gautreau's BMX tailwhip. Each has a short edit, rider credit and timestamped record. The candidate API returned both performances through their rider, spot, trick and edit lookups. Replaying the batch proposed zero changes. The mobile check used staging videos and captured candidate API responses.
 
 The deployed staging API passed all eight checks. Mobile Chrome showed the correct timestamp links on the two rider pages, two trick pages, two edits and shared spot page. Both edits use video metadata and link to their publishers.
 
-Thrasher's *El Toro Relapse* shows Clive Dixon's two sessions. A staging transaction tested one credit and two dated performances across all four lookups, then rolled back. Deploy nollie entry support before saving those records so the return doesn't appear as another ordinary noseblunt. Keep Stevie Churchill's repost on hold pending authorization. See the [evidence table](/docs/features/ai-companions/knowledge-sources#compare-an-interview-with-the-footage) for timestamps and date cards.
+Thrasher's *El Toro Relapse* shows Clive Dixon's two sessions. After the rehearsal, staging received nollie entry support and both dated records. See the [evidence table](/docs/features/ai-companions/knowledge-sources#compare-an-interview-with-the-footage) for timestamps and date cards.
 
 ## Source coverage: December 17, 2026
 
@@ -107,7 +113,7 @@ The first two highlights came from existing results: [Iris Pham's Aspen Street S
 | Justin Gautreau (Lil Juice) | [Cult Crew, 3:00](https://www.youtube.com/watch?v=hpOFOVA-eaQ&t=180s) | [DIG BMX](https://digbmx.com/videos/cult-lil-juice-battles-el-torro) identifies the tailwhip. The replay at 3:04 and front view at 3:10 show the same landing. |
 | Stevie Churchill | [ONSOMESHIT, 0:46](https://www.youtube.com/watch?v=0BvbedBPxo4&t=46s) | The publisher credits a 360. The earlier stairs are a different set. The truckdriver was an attempt. Confirm permission for the Demolition promo before listing it. |
 
-Both timestamp links played in Chrome. Neither landing is published in production. The staging 20-stair record adds BMX alongside skateboarding and scooter based on the Cult Crew footage and DIG report. Leave the landing dates blank.
+Both timestamp links played in Chrome. Gautreau's tailwhip is live. Churchill's 360 remains on hold. The 20-stair record lists BMX alongside skateboarding and scooter based on the Cult Crew footage and DIG report. Leave the landing dates blank.
 
 **Next reviews:** Identify the exact spot and footage for Gavin Bottger's boardslide and Yuto Horigome's drop-in. Tom Schaar's 1080 at Woodward West needs a matching public venue and the correct Red Bull footage before linking it to a film.
 
@@ -125,7 +131,7 @@ The live sitemap listed 2,753 URLs, including 100 film details and no rider, sho
 | Shops | 372 | Directory and 371 published shops |
 | Spots | 7,885 | Directory and 7,884 approved public spots |
 
-Deploy [backend #96](https://github.com/wbaxterh/TB-Backend/pull/96) before [website #169](https://github.com/wbaxterh/TrickBookWebsite/pull/169). The new API also accepts the existing slugs for Kevin Bækkel and Mons Røisland. Both returned 404 on the live site and resolved in the read-only test. After release, check both profiles, parse all five public sitemaps, and compare counts with that day's public catalogs. Track crawl errors, indexed URLs and first referrals to credited riders.
+On December 22, [backend #109](https://github.com/wbaxterh/TB-Backend/pull/109) and [website #176](https://github.com/wbaxterh/TrickBookWebsite/pull/176) shipped the sitemap changes. All five public sitemaps parsed with **13,530 distinct URLs**: 2,694 core pages, 650 riders, 371 shops, 1,904 films, 7,908 spots and three directory pages. Catalog counts matched the API. Kevin Bækkel and Mons Røisland both returned HTTP 200 with the correct profile titles. Track crawl errors, indexed URLs and first referrals to credited riders.
 
 ### Next checks
 
