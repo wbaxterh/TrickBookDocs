@@ -23,6 +23,8 @@ Implementation record: [**Companion Intelligence Progress**](/docs/roadmap/compa
 
 ## Kaori 🏔️ — the flagship companion
 
+[Kaori Coach](/docs/features/ai-companions/kaori-coach) describes the practice planner preview, evidence requirements for footage review and the roadmap for competition planning.
+
 - **Character:** Japanese snowboarder (homage to SSX's Kaori Nishidake) — 18, from Sapporo, youngest rider on the SSX circuit
 - **Personality:** corpus-mined rider register — dry, understated, short replies, no cheerleader energy. Praise is one specific line ("that back lip was clean"). Trained against a banned-poser-vocabulary list mined from core snowboard media.
 - **Brain:** Gemini Flash via OpenRouter with a 14-tool calling loop, Atlas retrieval, and graph traversal (TB-Backend `kaori-ai-response.js` + `kaori-tools.js`)

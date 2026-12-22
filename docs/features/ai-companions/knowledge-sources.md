@@ -7,9 +7,17 @@ sidebar_label: Knowledge sources
 
 **December 17, 2026.** When someone asks “Who has landed tricks at El Toro?”, Kaori should be able to point to the exact footage, identify the obstacle and explain which claims still need evidence. A chapter titled “Famous attempts and tricks” is a place to look. It does not establish a landing.
 
-## What is live
+## El Toro research queue
+
+Of the 20 [TransWorld leads](https://skateboarding.com/news/abdarchives-el-toro), two match an existing official free cut in [A Happy Medium 2](https://thetrickbook.com/media/couch/a-happy-medium-2-2011). Start review at [Derek Tracy, 30:16](https://www.youtube.com/watch?v=7V21_DGAjQg&t=1816s) and [Aaron Homoki, 44:16](https://www.youtube.com/watch?v=7V21_DGAjQg&t=2656s). Both names appear in the film's rider list. Neither cue has been verified as a complete landing.
+
+Sixteen distinct names lacked an exact public skateboarding profile match in the December 22 review. Eight of those names appear in 22 film or edit credits, including eight for Homoki and three for Tracy. Check aliases, claimed accounts and primary sources before creating or linking profiles. A name match alone is not an identity check.
 
 The [Kaori answer quality and contest coverage report](/docs/features/ai-companions/answer-quality) compares the current assistant with a proposed retrieval change and four models accessed through OpenRouter.
+
+**December 22 review:** [DIG BMX's El Toro documentary](https://digbmx.com/videos/hallowed-ground-episode-2-el-toro) identifies a [Stevie Churchill chapter at 8:33](https://www.youtube.com/watch?v=tVOsnyo5ZUM&t=513s). This is a navigation cue. The repost reports a 360 and an unsuccessful truckdriver. Neither gets a new performance credit without continuous footage establishing the outcome and an authorized cut. The historical review also surfaced 20 TransWorld claims. Fifteen references returned video metadata; none of those checks establishes a landing.
+
+## What is live
 
 The production Atlas index `kaori_vector_index` was queryable and returned a vector match during the December 17 check. `kaori_knowledge_chunks` uses 384-dimensional `Xenova/all-MiniLM-L6-v2` embeddings. The backend combines keyword and vector matches, removes duplicates and checks current source visibility before returning results.
 
