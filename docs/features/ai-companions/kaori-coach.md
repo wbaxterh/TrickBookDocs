@@ -5,7 +5,7 @@ sidebar_label: Kaori Coach
 
 # Kaori Coach
 
-**Development preview, December 22, 2026.** A rider wants to know: “Where am I, what should I work on, and when can I compete?” The first version turns reported attempts into a practice schedule and shows relevant events. Social connections, automated footage review and saved training history are planned.
+**Development preview, December 23, 2026.** Kaori Coach turns reported attempts into a four-week practice schedule. The website candidate adds a ride journal, manual clip review and an editable follow-up question for Kaori.
 
 ## Try a session
 
@@ -14,6 +14,13 @@ In the candidate website, open `/coach`. In Kaori chat, try:
 > I snowboard and want to put together a consistent rail jam line. I can ride Tuesdays and Saturdays. I landed 8 of 10 boardslides and 3 of 10 front boards. Build me a practice plan and look for events in California.
 
 These numbers tell us the rider reported more consistent boardslides in this sample. They cannot tell us how fast the rider approached, whether they rode away cleanly or whether they're a professional. Look for a plan that revisits the weaker skill, maintains the stronger one and gives the rider a way to measure progress. After another session, enter fresh counts and compare the focus.
+
+### After a ride
+
+1. **Save plan on this device** keeps one plan in this browser. Anyone using the same browser profile can read it. Replacing or deleting the plan removes its local logs and notes. Reloading a saved plan restores practice dates, not live event listings or guide links.
+2. Log landed and total attempts for the session. Previewing an adjustment adds the logged counts to the starting counts and requests a new block from today. Notes stay local. Only save the new block if you're ready to replace the old one.
+3. **Review a private clip** plays a file on your device. Slow it down, mark attempts and replay a make beside a miss. You decide what landed. The clip and marks are temporary. Enter the counts you want to keep in the journal.
+4. **Ask Kaori about my next drill** opens a draft with your goal and practice counts if the composer is empty. Review it before sending. Chat uses the usual message storage and model processing. The draft excludes your clip and journal notes.
 
 ### What counts as evidence?
 
@@ -51,9 +58,11 @@ Check the event page for age, division, cost, registration and invitation rules.
 
 ### How the four weeks work
 
-The schedule moves through baseline, repetition, variation and a recheck. On consecutive available days, the day after practice becomes a review day. Under ten attempts on one skill is insufficient evidence. With at least ten, rates below 50%, 50% to under 80%, and 80% or higher suggest simplifying, repeating or varying one cue. These are planning rules, not validated skill grades. Rebuild the plan with new numbers to adjust it.
+The schedule moves through baseline, repetition, variation and a recheck. For a Saturday/Sunday pair, practice rotates between the two days. The other day is for review. Calendar titles distinguish the two. If there are more skills than practice slots, the plan names the skills left out.
 
-The server matches logged skills to unique Trickipedia names in the selected sport. A reviewed foundation that still needs work gets priority over the target. A read-only test with 2/10 ollies and 0/10 kickflips put the ollie first, linked both guides and returned eight Tuesday/Saturday sessions. The California snowboard test found Mammoth Rail Jams 2 and 3. Events are capped at six within the four-week window. Region matches the full stored label, so try `California` rather than `CA` if needed.
+Under ten attempts on one skill is insufficient evidence. With at least ten, rates below 50%, 50% to under 80%, and 80% or higher suggest simplifying, repeating or varying one cue. These are planning rules, not validated skill grades.
+
+The server matches logged skills to unique Trickipedia guides in the selected sport. A guide can supply a setup cue. A reviewed foundation that still needs work gets priority over the target. For example, 2/10 ollies and 0/10 kickflips put the ollie first. Events are capped at six within the four-week window. US states and Canadian provinces accept postal codes or full names, such as `CA` and `California`.
 
 ## Coaching benchmark
 
