@@ -23,6 +23,8 @@ Implementation record: [**Companion Intelligence Progress**](/docs/roadmap/compa
 
 ## Kaori 🏔️ — the flagship companion
 
+[Kaori Coach](/docs/features/ai-companions/kaori-coach) describes the practice planner preview, evidence requirements for footage review and the roadmap for competition planning.
+
 - **Character:** Japanese snowboarder (homage to SSX's Kaori Nishidake) — 18, from Sapporo, youngest rider on the SSX circuit
 - **Personality:** corpus-mined rider register — dry, understated, short replies, no cheerleader energy. Praise is one specific line ("that back lip was clean"). Trained against a banned-poser-vocabulary list mined from core snowboard media.
 - **Brain:** Gemini Flash via OpenRouter with a 14-tool calling loop, Atlas retrieval, and graph traversal (TB-Backend `kaori-ai-response.js` + `kaori-tools.js`)
@@ -78,7 +80,7 @@ What's actually enforced in code today:
 - **Loop caps** — max 3 tool iterations and 400 output tokens per reply
 - **Stage prompt gating** — the trick-demo prompt only activates for live stage sessions (`x-kith-session` header), so normal chat stays normal
 
-What's **not** built yet (open items in the [launch audit](/docs/roadmap/companions-launch)): per-user rate limiting on the AI endpoints, voice-token metering, and authentication on the voice WebSocket.
+Kaori enforces per-account and per-device rate limits and [text and voice allowances](/docs/features/trickbook-plus). Voice-token wallets and voice WebSocket authentication remain open in the [launch audit](/docs/roadmap/companions-launch).
 
 ## The Vision
 
@@ -93,7 +95,7 @@ And one embodiment track:
 
 ### Monetization — sample for free, tokens for voice
 
-Free users get a **sample** of the companions (Kaori, with a daily voice allowance); paid tiers unlock the full roster and monthly **voice-token** allotments. Voice is metered because every spoken reply costs real money (TTS + LLM). Full model: [Monetization roadmap](/docs/roadmap/monetization).
+Free users get a daily Kaori voice allowance. Plus users get a monthly allowance. Unlocking a full companion roster and spending voice tokens are proposals in the [monetization roadmap](/docs/roadmap/monetization).
 
 ### Unlockables — boards, outfits, environments
 

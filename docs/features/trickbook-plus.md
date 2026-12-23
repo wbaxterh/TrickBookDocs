@@ -6,7 +6,7 @@ title: TrickBook Plus
 
 **Status:** Live<br />
 **Price:** $10 per month through Stripe Checkout, web only<br />
-**Last verified against production:** October 5, 2026
+**Allowance snapshot:** October 5, 2026
 
 This page describes the monetization that exists today: one subscription, three kinds of free-tier limit, and the surfaces that show them. The companion paywall and voice-token model that extends it is a roadmap item: [Monetization: Paywall & Tokens](/docs/roadmap/monetization).
 
@@ -49,6 +49,8 @@ Kaori metering shipped to production on September 30, 2026 (TB-Backend #68). It 
 | Mobile account screen | Shows Free Plan or TrickBook Plus and a premium badge on the profile. The "Upgrade - $10/month" and "Manage Subscription" buttons are placeholders: there is no in-app purchase path, and no limit or upgrade UI when Kaori allowances run out |
 
 ## Stripe lifecycle
+
+Checkout activation was fixed on October 6. The API verifies webhook signatures against the raw request body and handles duplicate deliveries. On return from Stripe, the website checks `GET /api/payments/verify-session`. `POST /api/payments/reconcile` restores access for payments missed during the outage. The API reads the paid period end from the first subscription item, falling back to the subscription field for older Stripe responses (TB-Backend #83).
 
 - `POST /api/payments/create-checkout-session` creates or reuses the Stripe customer, then opens a subscription Checkout session for `STRIPE_PREMIUM_PRICE_ID`, falling back to an inline $10/month "TrickBook Plus" price when the id is unset. `STRIPE_PREMIUM_YEARLY_PRICE_ID` exists in the environment but nothing reads it.
 - `GET /api/payments/subscription`, `POST /api/payments/cancel-subscription`, `POST /api/payments/reactivate-subscription`, and `POST /api/payments/admin/toggle-subscription`.

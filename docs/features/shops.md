@@ -7,7 +7,7 @@ title: Shops
 
 **Status:** Live on web, API, and mobile<br />
 **Shipped:** API and website on September 15 and 16, 2026; mobile on September 27 to 29, 2026 (v2.0.0); TrickBook star ratings on October 5, 2026<br />
-**Inventory:** 206 published shops as of October 5, 2026
+**Inventory:** 371 published shops in the December 22, 2026 sitemap audit. The `/sitemap-shops.xml` count matched the API.
 
 Shops is TrickBook's directory of brick-and-mortar action-sports shops: the places riders buy, rent, and repair gear. It is a first-class `shops` resource, not a Spot category, and that decision held through delivery. The original September 10 build plan is preserved at the bottom of this page. Everything above it describes what is running.
 
@@ -20,12 +20,12 @@ Shops is TrickBook's directory of brick-and-mortar action-sports shops: the plac
 | Mobile (v2.0.0) | Shops segment inside the Spots tab (Spots · Events · Shops): search, sport chips, infinite scroll in pages of 20. Detail with directions, call, website, hours, socials, team riders, and comments. Shop pins on the Spots map under a "Shops" category, drawn in emerald so they read apart from spot pins, and included under "All". |
 | Data | `shops`, `shop_comments`, and `shop_ratings` collections in MongoDB. Shops enter only through the guarded JSON importer. |
 
-### Live inventory (October 5, 2026)
+### Historical inventory (October 5, 2026)
 
 - 206 published shops, all in the USA: 197 in California, the rest spread across CO, UT, NY, MA, OR, IL, and WA.
 - Sports, counting a multi-sport shop once per sport: skateboarding 201, surfing 39, snowboarding 37, skiing 10, rollerblading 10, wakeboarding 3, BMX 2, scooter 1, MTB 1.
 - Services: gear 205, apparel 198, online 170, rentals 18, repairs 18, lessons 10.
-- Enrichment coverage: every shop is verified and carries FAQs; 48 have a storefront image, 29 have press features, 15 have a Google review summary, 7 have a team-rider roster, and 1 is featured. No TrickBook user ratings exist yet because ratings shipped today.
+- Enrichment coverage: every shop was verified and carried FAQs; 48 had a storefront image, 29 had press features, 15 had a Google review summary, 7 had a team-rider roster, and 1 was featured. There were no user ratings at launch.
 
 ## Data model (as shipped)
 
@@ -214,10 +214,9 @@ Return raw JSON only when handing data to automation. Use empty strings or empty
 
 Web events: `shop_viewed`, `shop_action_clicked` (directions, website, phone, social), `shop_conversion_clicked`, `shop_comment_added`, `shop_rated`, and `shop_rating_removed`. These replace the `shops_view` and `shop_open` names in the original plan.
 
-## Open items and known gaps
+## Gaps recorded on October 5, 2026
 
 - The web comment "love" button posts to `/api/shops/:slugOrId/comments/:commentId/love`, which the API does not implement. The request fails. Either add the route or hide the control.
-- Shop pages are not in the website sitemap.
 - Mobile has no rating UI and does not render comment replies. The API supports both.
 - Not built: saves, corrections, business claims, admin bulk-upsert routes, a map-pins endpoint, and nearby-spots cross-links. These remain in the plan below.
 - Inventory is California-heavy and USA-only. Expansion to other metros and to snow, surf, and wake regions is still manual research work.

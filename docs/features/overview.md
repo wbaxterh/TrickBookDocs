@@ -67,7 +67,7 @@ flowchart LR
 | [Homies](/docs/features/homies) | Social connections and messaging | ✅ Live |
 | [Media](/docs/features/media) | Video streaming and user content | ✅ Live |
 | [Events](/docs/features/events) | Multi-sport discovery and registration/watch links; alerts remain planned | 🟡 Partial MVP |
-| [Shops](/docs/features/shops) | Directory of 206 verified action-sports shops with ratings, comments, and team riders | ✅ Live |
+| [Shops](/docs/features/shops) | Action-sports shop directory with ratings, comments, and team riders | ✅ Live |
 | [TrickBook Plus](/docs/features/trickbook-plus) | $10/month subscription: unlimited spot lists, larger Kaori allowances, verified badge | ✅ Live |
 
 ## Recent Updates (March 2026)

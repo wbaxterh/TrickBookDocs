@@ -11,6 +11,10 @@ Status: **In progress: allowance metering live in production since 2026-09-30; t
 What exists today is documented on [TrickBook Plus and Free-Tier Limits](/docs/features/trickbook-plus). In short: the shared `kaoriUsage` service meters text (20/day free, 250/day Plus) and voice (5/day free, 200/month Plus) on the web DM/widget and mobile bot-chat, with account and device burst caps, single-generation leases, atomic reservations, settlement and refunds, and `GET /api/companion/kaori/usage`. The web widget shows balances and the Plus upgrade prompt. TrickBook Plus itself is the pre-existing $10/month Stripe subscription. Not built: voice tokens and wallets, top-up packs, companion roster gating, signed Kith admission tickets, mobile IAP, and any mobile limit or upgrade UI.
 :::
 
+:::info[October 6 checkout fix]
+Web checkout could not activate Plus until 2026-10-06: the API parsed the webhook body as JSON before Stripe's signature could be checked, so every delivery was rejected and `checkout.session.completed` never set `plan: premium`. Fixed in TB-Backend #75/#76 and TrickBookWebsite #103/#104: raw-body verification, idempotent deliveries, `GET /api/payments/verify-session` on the redirect back, and `POST /api/payments/reconcile` for accounts that paid during the gap. Mobile IAP is still unbuilt and the mobile Upgrade button does nothing.
+:::
+
 **The model in one paragraph:** free users get a **sample** — Kaori visible and usable with a small daily voice allowance, other companions shown locked. Paid tiers unlock the full roster plus a monthly **voice-token** allotment (1 token = 1 spoken reply). Cosmetics (boards, outfits, environments) unlock through BOTH usage (XP/streaks) and payment tiers. Web sells via our existing Stripe; mobile sells via RevenueCat IAP; the backend Mongo user doc is the single source of truth.
 
 ## Why tokens — the unit economics
