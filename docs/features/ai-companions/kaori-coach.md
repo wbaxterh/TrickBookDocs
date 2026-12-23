@@ -34,6 +34,16 @@ These numbers tell us the rider reported more consistent boardslides in this sam
 
 For “Am I pro?”, separate **professional status**, **demonstrated skills** and **readiness for a particular event**. Never assign professional status from a score, follower count or highlight reel. If the evidence is thin, explain what is missing. Unknown terrain stays unassessed.
 
+### Coaching memory (staging)
+
+After previewing a plan while signed in, choose **Remember for chat and Live**. This saves one baseline on your account: sport, goal, riding days, skill names, reported counts and the save date. Keep private details out of your goal and skill names. The baseline excludes the region field, videos, journal notes and generated sessions.
+
+Ask “Coach me using my saved baseline” in a later conversation. Kaori can send those saved inputs to the chat model for coaching. Tell Kaori if your goal or counts have changed. Chat does not update the saved baseline. To change it, open the planner, choose **Use saved counts**, edit your inputs and preview the new plan. Choose **Replace coaching baseline** to confirm.
+
+**Forget coaching baseline** removes the account copy. Your browser journal and existing chat messages have separate lifetimes. Deleting a baseline does not erase information already shared in a conversation.
+
+When marking a clip, choose **Ask Kaori about these counts** to review an editable summary. It excludes unclear attempts from the denominator. Only use marks for a single skill. The clip stays in your browser, and Kaori cannot verify a landing from those numbers.
+
 ## Implementation
 
 The web form calls `POST /api/coach/preview`. Chat uses the `preview_coach_plan` tool. Both call the same planner. The form needs no model call or social login. The preview endpoint has no database writes. Chat messages still follow the existing chat storage and model-processing path.
