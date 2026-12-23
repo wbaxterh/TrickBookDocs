@@ -5,11 +5,11 @@ sidebar_label: Kaori Coach
 
 # Kaori Coach
 
-**Development preview, December 23, 2026.** Kaori Coach turns reported attempts into a four-week practice schedule. The website candidate adds a ride journal, manual clip review and an editable follow-up question for Kaori.
+Kaori Coach turns reported attempts into a four-week practice schedule. Ask for coaching in text chat or Kaori Live, or use the web planner for a ride journal, manual clip review and calendar downloads.
 
 ## Try a session
 
-In the candidate website, open `/coach`. In Kaori chat, try:
+In an empty Kaori chat or [Kaori Live](https://thetrickbook.com/kaori-live) composer, tap **Coach me** to start an editable message. Send it to begin. You can also speak your request in Live using the microphone. Kaori asks for missing details and uses the same planner as [the web form](https://thetrickbook.com/coach). Live coaching works from what you tell Kaori, without inspecting your camera or private clips. Try:
 
 > I snowboard and want to put together a consistent rail jam line. I can ride Tuesdays and Saturdays. I landed 8 of 10 boardslides and 3 of 10 front boards. Build me a practice plan and look for events in California.
 
