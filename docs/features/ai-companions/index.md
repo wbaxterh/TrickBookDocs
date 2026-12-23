@@ -80,7 +80,7 @@ What's actually enforced in code today:
 - **Loop caps** — max 3 tool iterations and 400 output tokens per reply
 - **Stage prompt gating** — the trick-demo prompt only activates for live stage sessions (`x-kith-session` header), so normal chat stays normal
 
-What's **not** built yet (open items in the [launch audit](/docs/roadmap/companions-launch)): per-user rate limiting on the AI endpoints, voice-token metering, and authentication on the voice WebSocket.
+Kaori enforces per-account and per-device rate limits and [text and voice allowances](/docs/features/trickbook-plus). Voice-token wallets and voice WebSocket authentication remain open in the [launch audit](/docs/roadmap/companions-launch).
 
 ## The Vision
 
@@ -95,7 +95,7 @@ And one embodiment track:
 
 ### Monetization — sample for free, tokens for voice
 
-Free users get a **sample** of the companions (Kaori, with a daily voice allowance); paid tiers unlock the full roster and monthly **voice-token** allotments. Voice is metered because every spoken reply costs real money (TTS + LLM). Full model: [Monetization roadmap](/docs/roadmap/monetization).
+Free users get a daily Kaori voice allowance. Plus users get a monthly allowance. Unlocking a full companion roster and spending voice tokens are proposals in the [monetization roadmap](/docs/roadmap/monetization).
 
 ### Unlockables — boards, outfits, environments
 
@@ -130,13 +130,13 @@ One of the first profile questions for boardsports users will be **regular or go
 | 3D companion stage (mobile) | ✅ Merged — awaiting new EAS build |
 | Speech-synced trick demos (FS360) | ✅ Merged — awaiting new EAS build |
 | Mobile rich-content card renderer | ✅ Shipped — dormant (backend never sends `richContent` yet) |
-| Voice-endpoint auth + usage metering | 🚧 P0 — see [launch audit](/docs/roadmap/companions-launch) |
+| Voice-endpoint auth + usage metering | 🟡 Partial: usage metering live 2026-09-30 ([TrickBook Plus](/docs/features/trickbook-plus)); signed Kith admission tickets still unbuilt, see [launch audit](/docs/roadmap/companions-launch) |
 | Atlas RAG over Trickipedia, films, spots, and events | ✅ Live (prod 2026-09-10) |
 | Trick/film/spot/rider relationship graph + traversal tools | ✅ Live (prod 2026-09-10) |
 | Registry-driven multi-companion backend | ✅ Live; Kaori registered, next persona pending |
 | Expanded action tools and rich response cards | 📋 Next — [remaining work](/docs/roadmap/companions-intelligence-progress#what-remains) |
 | Mocap-driven trick clip library | 📋 Planned — [pipeline](/docs/features/ai-companions/motion-pipeline) |
-| Paywall / free-sample gating | 📋 Planned — see [monetization](/docs/roadmap/monetization) |
+| Paywall / free-sample gating | 🟡 Partial: daily text and voice allowances plus the web upgrade prompt are live; roster gating planned, see [monetization](/docs/roadmap/monetization) |
 | Snowy stage environment · board/outfit unlocks | 📋 Planned |
 | Tony (skateboard companion) | 📋 Planned |
 | Regular/goofy stance onboarding | 📋 Planned |
