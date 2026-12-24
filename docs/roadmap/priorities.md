@@ -4,6 +4,8 @@ sidebar_position: 1
 
 # Priority Roadmap
 
+**Mobile pilot:** [Next session on Home](./rider-next-session.md) covers the onboarding handoff, local preferences and checks before release.
+
 Status: **Rewritten 2026-07-09**; row statuses refreshed 2026-10-06 against the code, see [Progress: September 24 to October 6](/docs/roadmap/progress-2026-10). Original framing: launch the companions behind a paywall, then iterate: more tricks, more companions, better UX everywhere.
 
 ## The vision in one paragraph
