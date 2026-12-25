@@ -28,6 +28,14 @@ From the Couch replaces crew clips and Homie Activity. Home ranks published film
 
 Coming up prioritizes saved events and sport matches within 90 days. The initial pool includes the first sport results page and up to three recent saves. Events focus moves it above films, as does a saved event within seven days unless the rider chose videos. Check event saves and film starts, alongside repeat practice, to spot recommendations that distract from the rider’s goal.
 
+## Ask Kaori pilot
+
+The Home composer opens a dedicated Kaori chat. The magnifying glass still opens search. Tap Kaori’s portrait to see your conversations. The prompt passes through a single-use in-memory handoff scoped to the signed-in rider and bot. Only an opaque turn ID travels in the route.
+
+Deploy the [API branch](https://github.com/wbaxterh/TB-Backend/tree/feat/kaori-chats) before testing separate saved chats. An older server with no thread endpoint still offers the original single transcript. The new API keeps `kaori_threads` separate from that archive, DMs and live voice. Six previous turns from the selected chat supply context alongside the existing companion profile. Deleting a thread removes that transcript, not profile memories.
+
+Free riders can keep five saved chats and continue any of them. To start a sixth, choose which to delete first. Plus has no five-chat cap. The shared text allowance resets at midnight UTC (20 Free, 250 Plus); the app displays the server balance and local reset time. Opening history does not spend a question. Check prompt-to-reply success, duplicate turns, and repeat use of a saved conversation without collecting prompt text.
+
 ## Before release
 
 Local checks: TypeScript and the Home pilot tests passed. The public catalog uses `MTB` in Trickipedia, `mtb` in Spots and `surf` in Couch. Keep these mappings when updating sport filters.
