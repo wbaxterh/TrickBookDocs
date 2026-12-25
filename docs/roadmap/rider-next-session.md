@@ -20,6 +20,14 @@ Home uses the first available signal:
 
 Pins store only the focus key in account-scoped device storage. They do not change the server’s one-time onboarding record. Coordinate a versioned preferences contract with web before syncing pins across devices. Keep Coach notes, clips and drafts private.
 
+## Discovery on Home
+
+The session banner uses the rider’s own public uploads. Practice needs a matching trick tag or caption. Without matching artwork the card stays readable and can offer Kaori chat. Riders without a goal or unfinished trick see a focus picker.
+
+From the Couch replaces crew clips and Homie Activity. Home ranks published films of at least 20 minutes with a supported source. The pilot weighs chosen sports, producer and viewing signals, with a 30-day half-life for learned interests. Opens count less than playback and completions. Completed and manually watched films leave recommendations. Each account has separate on-device history. Use the poster menu to mark watched, the film page to undo and the history icon to reset. YouTube and HLS report playback; Drive requires manual marking. No cross-device history yet.
+
+Coming up prioritizes saved events and sport matches within 90 days. The initial pool includes the first sport results page and up to three recent saves. Events focus moves it above films, as does a saved event within seven days unless the rider chose videos. Check event saves and film starts, alongside repeat practice, to spot recommendations that distract from the rider’s goal.
+
 ## Before release
 
 Local checks: TypeScript and the Home pilot tests passed. The public catalog uses `MTB` in Trickipedia, `mtb` in Spots and `surf` in Couch. Keep these mappings when updating sport filters.
