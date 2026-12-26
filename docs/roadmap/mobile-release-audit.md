@@ -4,6 +4,18 @@ title: Mobile release audit — December 2026
 
 # TrickBook mobile QA · 26 December 2026
 
+## Fix sweep — release still on hold
+
+Pull `feat/plus-store-billing` in each repo: mobile `be04f94`, backend `4709efc`, website `d411dc5`. These changes are on feature branches. The audit below describes the earlier candidate.
+
+- Password changes now verify the current password, invalidate pending reset links and wait for a confirmed write. Existing sessions are not automatically revoked. Profile edits include the photo and Homies fixes. Discovery and profile activity switches persist on the server. Removed nonfunctional spot and list toggles; existing public posts and direct links remain visible.
+- Riders can block contacts, unblock in Privacy, and report profiles, messages, posts, comments and AI responses. Contact controls cover homie requests, DM routes and socket membership/typing. Retest public feed interactions, existing groups, and blocked contacts on two signed-in devices. Verify content filtering and staff response before release.
+- Account deletion and export initiate manual review. Configure server-only `RIDER_REVIEW_EMAIL` and the existing mail transport. Assign a reviewer for `account_requests` and `safety_reports` even if email fails. Confirm mailbox delivery, verify identity, fulfill and record outcomes. Use a disposable account to verify erasure across media, databases, credentials and providers. Do not treat the legacy delete route alone as complete erasure. Publish and check `/delete-account` and the revised privacy policy before updating Play.
+- AI chat sends prompt for session permission. Confirm all audio and third-party processing paths before release. Upload prompts for community rules. Login routes to provider options, the mock inbox redirects to notification settings, Home hides empty rails and the sport invitation stays on Home. Profile, safe area, support links, app versions, contrast and several offline states were revised.
+- Checks: mobile validation passed (60 tests); backend 367 passed, six existing Homies TODO cases; iOS and Android Metro exports and Next production build passed. Expo web export encountered native map imports; use the separate Next website. No post-fix physical device, store sandbox or production verification yet. Repeat the matrix below in staging. Monitor privacy save failures, oldest unhandled report, blocked contact attempts, ANRs and restoration failures.
+
+## Original audit
+
 **Hold submission.** The yellow brand, restrained navigation and clear welcome actions feel like TrickBook. The weak point is trust: several polished controls give the impression that a change has been saved when nothing has happened on the server.
 
 Candidate: `feat/plus-store-billing` at `38e44c2` (configured 3.3.0). This does not include the separate profile photo / Homies worktree. Debug clients: iPhone 16 Pro simulator (18.5), Pixel 4 emulator (API 33, ARM64). No production account or purchase was used for this sweep. The test harness invoked the app's login action against local synthetic identity/profile responses, then injected HTTP 503 for other local API calls. Expo Router navigation with synthetic detail IDs exercises rendering and failure states, not tap-by-tap reachability, real data or mutations. Timing-sensitive captures are inconclusive when a previous screen or system prompt remains visible.
