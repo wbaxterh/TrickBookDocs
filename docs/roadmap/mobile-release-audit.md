@@ -4,6 +4,8 @@ title: Mobile release audit — December 2026
 
 # TrickBook mobile QA · 26 December 2026
 
+**Physical review:** [December 27–29 device walkthrough](./physical-device-walkthrough.md). Mobile `da50400` supersedes `be04f94` below. Add Spot now asks for location on demand and keeps manual pin placement available. Follow-up fixes cover stale pin addresses, retry states, selected-setting contrast, registration, back-button labels and the Xcode pod deployment floor. Verify on signed devices before closing the findings.
+
 ## Fix sweep — release still on hold
 
 Pull `feat/plus-store-billing` in each repo: mobile `be04f94`, backend `4709efc`, website `d411dc5`. These changes are on feature branches. The audit below describes the earlier candidate.
