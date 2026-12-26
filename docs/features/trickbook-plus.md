@@ -48,6 +48,16 @@ Kaori metering shipped to production on September 30, 2026 (TB-Backend #68). It 
 | Web Kaori widget | Shows text and voice balances. When the daily text allowance is spent it shows "Upgrade to TrickBook Plus for a larger daily allowance", and it disables the voice control when the voice allowance is spent |
 | Mobile account screen | Shows Free Plan or TrickBook Plus and a premium badge on the profile. The "Upgrade - $10/month" and "Manage Subscription" buttons are placeholders: there is no in-app purchase path, and no limit or upgrade UI when Kaori allowances run out |
 
+## Native billing pilot — configuration pending
+
+The `feat/plus-store-billing` branches add a monthly store subscription in mobile Account. Purchases stay unavailable without both store configuration and the verification API. Stripe continues to bill website subscribers. Native billing requires new builds, not an OTA update.
+
+1. Confirm the Paid Apps Agreement, banking and tax details in App Store Connect. Create the TrickBook Plus auto-renewable subscription group and monthly product `com.thetrickbook.trickbook.plus.monthly`. Attach the first subscription to the app submission with review metadata.
+2. Set up the Google Payments merchant account in Play Console, then create subscription `trickbook_plus` with an auto-renewing `monthly` base plan. Both apps use `com.thetrickbook.trickbook`. Confirm storefront prices before activation. The app displays the actual localized price.
+3. Connect both stores in RevenueCat, import both products, grant entitlement `plus` and put them in the current offering's monthly package. Use **Keep with original App User ID** for restores across accounts. Configure store server notifications to RevenueCat. Use separate test and production environments.
+4. Set server-only `REVENUECAT_SECRET_KEY` (v1 subscriber API) and `REVENUECAT_WEBHOOK_SECRET` (random, at least 24 characters). Configure RevenueCat webhook `https://api.thetrickbook.com/api/mobile-billing/webhook` for all purchase lifecycle events, with Authorization `Bearer YOUR_WEBHOOK_SECRET`. Enable `REVENUECAT_SANDBOX=1` only on an isolated non-production API and database. The server refreshes store state using the account's random alias, never a device-supplied plan. It writes `subscription.mobile` without replacing Stripe fields.
+5. Set only public SDK keys `EXPO_PUBLIC_REVENUECAT_IOS_KEY` and `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` in the corresponding Expo builds. Deploy the billing API and web settings support before distributing clients. Test purchase, restore, cancel, renewal, refund, account switch and existing Stripe access with Apple sandbox and Play license testers. Use the staging API for sandbox tests. Monitor store-confirmed purchases without account activation and duplicate-provider reports.
+
 ## Stripe lifecycle
 
 Checkout activation was fixed on October 6. The API verifies webhook signatures against the raw request body and handles duplicate deliveries. On return from Stripe, the website checks `GET /api/payments/verify-session`. `POST /api/payments/reconcile` restores access for payments missed during the outage. The API reads the paid period end from the first subscription item, falling back to the subscription field for older Stripe responses (TB-Backend #83).
