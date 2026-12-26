@@ -48,13 +48,19 @@ Kaori metering shipped to production on September 30, 2026 (TB-Backend #68). It 
 | Web Kaori widget | Shows text and voice balances. When the daily text allowance is spent it shows "Upgrade to TrickBook Plus for a larger daily allowance", and it disables the voice control when the voice allowance is spent |
 | Mobile account screen | Shows Free Plan or TrickBook Plus and a premium badge on the profile. The "Upgrade - $10/month" and "Manage Subscription" buttons are placeholders: there is no in-app purchase path, and no limit or upgrade UI when Kaori allowances run out |
 
+## Quiet launch and pricing
+
+Keep the US $10 monthly price aligned with web for the pilot. This is a starting price, not a measured willingness to pay. Make Plus discoverable in Account without an onboarding paywall or Home promotion. Keep the free progression loop intact. Later, explain the specific benefit when a rider reaches a real limit, such as saving spot 16.
+
+Review weekly: of riders logging a first session, how many log another on a different day within 14 days? Ask returning riders what they used on their last ride. Track limit encounters, purchase starts, verified subscriptions and first renewals separately. If returning riders want the benefits but cite price, consider a $6.99 test for new subscribers and compare net revenue after store fees and coaching costs per eligible rider. No price experiment is active.
+
 ## Native billing pilot — configuration pending
 
 The `feat/plus-store-billing` branches add a monthly store subscription in mobile Account. Purchases stay unavailable without both store configuration and the verification API. Stripe continues to bill website subscribers. Native billing requires new builds, not an OTA update.
 
 Store handoff (2026-12-26): both native debug builds passed. No sandbox purchase or store release yet.
 
-1. Apple: TrickBook Plus group and `com.thetrickbook.trickbook.plus.monthly` are drafted at US $10/month. The Paid Apps Agreement, bank account and listed tax forms show **Active**. Choose subscription territories, add a review screenshot and submit the first subscription with a new app version. RevenueCat's product-status check needs a separate App Store Connect API key; do not replace the valid In-App Purchase key.
+1. Apple: TrickBook Plus group and `com.thetrickbook.trickbook.plus.monthly` are drafted at US $10/month. The Paid Apps Agreement, bank account and listed tax forms show **Active**. All 175 territories selected and review notes saved. Verify the reviewer path in the release build, add a review screenshot and submit the first subscription with a new app version. RevenueCat's product-status check needs a separate App Store Connect API key; do not replace the valid In-App Purchase key.
 2. Google: upload a signed billing-enabled AAB to internal testing to unlock subscription creation. Create `trickbook_plus` with an auto-renewing `monthly` base plan. Both apps use `com.thetrickbook.trickbook`. Confirm storefront prices before activation. The app displays the actual localized price.
 3. RevenueCat: Apple IAP credentials are valid, but product status says **Could not check**. The Apple product is linked to `plus` and `default` → `$rc_monthly`. Verified **Keep with original App User ID** after saving. Add Play service-account credentials to the registered Android app, link `trickbook_plus:monthly` to the same entitlement and package, verify the current offering on device and configure store server notifications. Track successful restores and check for cross-account access in sandbox.
 4. Set server-only `REVENUECAT_SECRET_KEY` (v1 subscriber API) and `REVENUECAT_WEBHOOK_SECRET` (random, at least 24 characters). Configure RevenueCat webhook `https://api.thetrickbook.com/api/mobile-billing/webhook` for all purchase lifecycle events, with Authorization `Bearer YOUR_WEBHOOK_SECRET`. Enable `REVENUECAT_SANDBOX=1` only on an isolated non-production API and database. The server refreshes store state using the account's random alias, never a device-supplied plan. It writes `subscription.mobile` without replacing Stripe fields.
