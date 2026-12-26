@@ -28,7 +28,11 @@ Learn tricks uses the rider's own public uploads, preferring a matching tag or c
 
 From the Couch replaces crew clips and Homie Activity. Home ranks published films of at least 20 minutes with a supported source. The pilot weighs chosen sports, producer and viewing signals, with a 30-day half-life for learned interests. Opens count less than playback and completions. Completed and manually watched films leave recommendations. Each account has separate on-device history. Use the poster menu to mark watched, the film page to undo and the history icon to reset. YouTube and HLS report playback; Drive requires manual marking. No cross-device history yet.
 
-Coming up prioritizes saved events and sport matches within 90 days. The initial pool includes the first sport results page and up to three recent saves. Events focus moves it above films, as does a saved event within seven days unless the rider chose videos. Check event saves and film starts, alongside repeat practice, to spot recommendations that distract from the rider’s goal.
+Mobile `f5a51d1` keeps discovery in this order below Next Session: Spots near you → From the Couch → Events coming up → Explore tricks. Sections without eligible content may be hidden.
+
+Events coming up ranks in-person venues within roughly 100 miles first using the existing Spots permission and on-device distance calculation. Candidates come from the first page for each of up to three selected sports and up to three recent saves, within 90 days. Without a nearby match or location, saved events, sport and date guide the choice. Distances are straight-line estimates.
+
+Explore tricks opens Trickipedia details directly. Edit Profile → Trick level sets difficulty per sport. Auto uses the level of tricks being learned or completed, starting at Beginner without history. Suggestions rotate daily, favor landed prerequisites and exclude saved tricks. Test with two different sports, a new list addition and denied location. Track tutorial opens that turn into saved tricks and repeat practice.
 
 ## Ask Kaori pilot
 
