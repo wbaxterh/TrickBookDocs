@@ -22,7 +22,9 @@ Pins store only the focus key in account-scoped device storage. They do not chan
 
 ## Discovery on Home
 
-The session banner uses the rider’s own public uploads. Practice needs a matching trick tag or caption. Without matching artwork the card stays readable and can offer Kaori chat. Riders without a goal or unfinished trick see a focus picker.
+Learn tricks uses the rider's own public uploads, preferring a matching tag or caption and then their selected sport. Find events uses event artwork, Watch videos uses Couch covers, and Find spots uses a local photo or featured park. The card stays readable without artwork. Riders without a goal or unfinished trick see a focus picker.
+
+**Spots near you** replaces the lower companion and goals sections. Ask Kaori stays at the top. When prompted by the rider, Home requests foreground location. With permission, it queries a rounded public map viewport, computes distances on device and shows up to six distinct photos within 25 miles, ranked by sport, park category, rating and distance. Tap a card for details or Open map for more. Monitor spot opens and saves from Home and feedback about irrelevant results.
 
 From the Couch replaces crew clips and Homie Activity. Home ranks published films of at least 20 minutes with a supported source. The pilot weighs chosen sports, producer and viewing signals, with a 30-day half-life for learned interests. Opens count less than playback and completions. Completed and manually watched films leave recommendations. Each account has separate on-device history. Use the poster menu to mark watched, the film page to undo and the history icon to reset. YouTube and HLS report playback; Drive requires manual marking. No cross-device history yet.
 
