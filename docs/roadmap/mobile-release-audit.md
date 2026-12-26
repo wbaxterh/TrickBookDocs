@@ -8,6 +8,8 @@ title: Mobile release audit — December 2026
 
 ## Fix sweep — release still on hold
 
+Support, deletion, export and moderation use `admin@thetrickbook.com`. Review alerts default to this inbox when mail credentials are configured. Check any `RIDER_REVIEW_EMAIL` override before deployment. Verify Google Workspace delivery from the old support alias separately. Monitor undelivered alerts and the oldest unhandled request.
+
 Pull `feat/plus-store-billing` in each repo: mobile `be04f94`, backend `4709efc`, website `d411dc5`. These changes are on feature branches. The audit below describes the earlier candidate.
 
 - Password changes now verify the current password, invalidate pending reset links and wait for a confirmed write. Existing sessions are not automatically revoked. Profile edits include the photo and Homies fixes. Discovery and profile activity switches persist on the server. Removed nonfunctional spot and list toggles; existing public posts and direct links remain visible.
