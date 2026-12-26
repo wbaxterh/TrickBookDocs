@@ -4,6 +4,22 @@ title: Mobile release audit — December 2026
 
 # TrickBook mobile QA · 26 December 2026
 
+## Store candidate 3.3.0 · `d07ebce`
+
+EAS has both production public RevenueCat SDK keys. [TestFlight 1.0.30 upload](https://expo.dev/accounts/wbaxterh/projects/TrickBook/submissions/74fd9b56-12a1-42b6-ae39-8dce99862ab1) finished; confirm Apple processing. [Android 20 internal draft](https://expo.dev/accounts/wbaxterh/projects/TrickBook/submissions/67514f6a-7dcb-4ffe-9c56-603193f5b99b) requested. No production rollout. Separate reviewer accounts created and login verified. Use store-only credential fields.
+
+Play location declaration saved to Publishing overview; send for review after final checks. New store description saved as draft. Existing IARC questionnaire completed May 8. Reassess interaction and purchase disclosures. Data safety currently includes both location types and points to Settings for deletion. Confirm purchase history handling and switch to `/delete-account` only once live.
+
+RevenueCat v1 key verified; server configuration staged outside Git. Production-only webhook saved disabled until backend deployment. Live billing sync and deletion page returned HTTP 404. Validate production and sandbox isolation, reviewer access to Plus, restoration and renewals before attaching the subscription for review. Monitor webhook failures and time to verified access.
+
+### What's New · draft for both stores
+
+Plan your next session from Home. Find nearby spots, watch full-length films and see upcoming events. Explore tricks based on the sports you ride and your TrickLists, or set a different level for each sport in Edit Profile. We’ve also improved profile photos, sign-in options and how you recover when a connection drops.
+
+### Reviewer instructions · verify on the signed candidate
+
+Select “I already have an account” and enter the supplied store-specific email and password. Open TrickBook → Trickipedia for tutorials. Use Spots to search or place a pin manually without location permission. The flag on a rider profile opens reporting and blocking. From Home, open the settings gear → Account for deletion requests, TrickBook Plus and Restore purchases. Plus is optional; test with the store sandbox. Confirm the localized monthly price and renewal text are visible before taking the subscription review screenshot.
+
 **Physical review:** [December 27–29 device walkthrough](./physical-device-walkthrough.md). Mobile `da50400` supersedes `be04f94` below. Add Spot now asks for location on demand and keeps manual pin placement available. Follow-up fixes cover stale pin addresses, retry states, selected-setting contrast, registration, back-button labels and the Xcode pod deployment floor. Verify on signed devices before closing the findings.
 
 ## Fix sweep — release still on hold
