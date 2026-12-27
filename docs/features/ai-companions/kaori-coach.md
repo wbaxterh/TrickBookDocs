@@ -19,7 +19,7 @@ These numbers tell us the rider reported more consistent boardslides in this sam
 
 1. **Save plan on this device** keeps one plan in this browser. Anyone using the same browser profile can read it. Replacing or deleting the plan removes its local logs and notes. Reloading a saved plan restores practice dates, not live event listings or guide links.
 2. Log landed and total attempts for the session. Previewing an adjustment adds the logged counts to the starting counts and requests a new block from today. Notes stay local. Only save the new block if you're ready to replace the old one.
-3. **Review a private clip** plays a file on your device. Slow it down, mark attempts and replay a make beside a miss. You decide what landed. The clip and marks are temporary. Enter the counts you want to keep in the journal.
+3. **Review a private clip** plays a file on your device. Slow it down, mark attempts and replay a make beside a miss. In the staging preview, tap **Frames** beside a mark to inspect the second before and after it. Tap any frame to jump to that point. If the clip cuts off too soon or a frame has very little contrast, check the original at half speed. Mark an obstructed landing **Unclear**. You decide what landed. The clip, frames and marks are temporary. Enter the counts you want to keep in the journal.
 4. **Ask Kaori about my next drill** opens a draft with your goal and practice counts if the composer is empty. Review it before sending. Chat uses the usual message storage and model processing. The draft excludes your clip and journal notes.
 
 ### What counts as evidence?
@@ -91,6 +91,35 @@ These are development cases, one sample per configuration. Only Kaori must reque
 5. **Career context.** Compare against verified performances and event results in the same discipline. Include film, community and creative contributions alongside contest placements. Record the period and source for each claim. Avoid a single universal ranking across sports.
 
 ### Footage release criteria
+
+The offline scorer measures predictions for **one preselected attempt per clip**. It does not find attempts in a full session or decide whether an assessment is safe to release. No video goes to the scorer. Keep source files, receipts and labels outside the repository.
+
+1. Verify permission for this evaluation against current consent records. Use a stable anonymous rider ID and one primary angle per attempt. Keep every clip of a rider in a single split. Reserve test riders before training.
+2. Have two reviewers work independently, without model outputs. Use one canonical trick ID and the landing timestamp in milliseconds from the start of the clip. Mark an incomplete view `unclear`. Resolve disagreements before scoring.
+3. Generate predictions without exposing the reference labels. Match each prediction to its test attempt and the SHA-256 digest of the exact clip. Use `unclear` for abstentions. Missing predictions invalidate the run.
+4. From the backend checkout run `npm run kaori:footage -- <manifest.json> <predictions.json>` with the two local file paths. Each file is a JSON array. See `test/coach-footage.test.js` for synthetic examples.
+
+Example manifest entry (synthetic):
+
+```json
+{
+  "attempt": "try-1",
+  "rider": "rider-1",
+  "sport": "skateboarding",
+  "split": "test",
+  "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+  "durationMs": 4000,
+  "consent": {"receipt": "release-1", "active": true, "scope": "coach-evaluation", "expiresAt": "2030-01-01T00:00:00Z"},
+  "reviews": [
+    {"reviewer": "a", "trick": "ollie", "outcome": "missed", "timeMs": 2000, "visible": {"approach": true, "execution": true, "landing": true, "exit": true}},
+    {"reviewer": "b", "trick": "ollie", "outcome": "missed", "timeMs": 2120, "visible": {"approach": true, "execution": true, "landing": true, "exit": true}}
+  ]
+}
+```
+
+The matching prediction needs `attempt`, `sha256`, `outcome`, and, for a definite call, `trick` and `timeMs`. Valid outcomes are `landed`, `missed` and `unclear`. The scorer checks receipt metadata and matching digests. It cannot verify signatures, reviewer independence or the original file. Recheck withdrawals and hash the files before every run.
+
+Read results per sport. A miss called landed is a false landing. Any definite prediction on an unclear view is an unsupported call. Abstaining on a clear attempt counts against accuracy. Timing error uses only definite calls on clear attempts, measured against the reviewers’ midpoint. A null metric has no eligible examples.
 
 Build a consented, independently labeled evaluation set before offering automatic assessments. Separate riders across training and test sets. Include misses, partial views, alternate angles, switch stance and different camera speeds. Measure trick identification, landing detection, timestamp accuracy, false confirmations and abstentions by sport. Review the approach, execution, landing and rollaway. An obstructed landing warrants a request for a better angle. Count alternate angles once.
 
