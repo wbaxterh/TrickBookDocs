@@ -19,11 +19,11 @@ Runbook for the production TrickBook backend API on AWS EC2.
 | Checkout | `/home/ubuntu/TB-Backend` |
 | PM2 process | `TB-Backend` (port 9000) |
 
-:::warning Current deployment status
+:::warning[Current deployment status]
 
 GitHub Actions validates production promotions but does **not** currently deploy the backend. After merging `staging` into `master`, production must be fast-forwarded on EC2 and the `TB-Backend` process restarted. Do not restart `TB-Backend-staging` or unrelated PM2 services.
 
-The production checkout currently contains operational files and a local `index.js` customization. Never use `git reset --hard`, `git clean`, or a forced checkout during deployment.
+The December 27 promotion integrated the production `index.js` CORS and newsletter log redaction changes. The EC2 checkout retains local edits to analytics, newsletter, the Kaori schema and usage, and event research enrichment. Check overlap before future promotions. Never use `git reset --hard`, `git clean`, or a forced checkout during deployment.
 
 :::
 

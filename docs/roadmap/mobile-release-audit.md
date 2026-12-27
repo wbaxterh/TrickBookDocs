@@ -6,11 +6,13 @@ title: Mobile release audit — December 2026
 
 ## Store candidate 3.3.0 · `d07ebce`
 
+**December 27 production handoff:** EC2 `master` at `64f96ed` (PR 120); Amplify main `c648deb` (PR 185, job 377 succeeded). Verified live health, reviewer logins, privacy save/read/restore, notifications, messages and billing sync. Both reviewer accounts remained free. RevenueCat production-only webhook enabled: dashboard test HTTP 200, unauthenticated probe 401. No actual store transaction exercised. Check failed webhook deliveries, subscription mismatches and overdue account requests after rollout.
+
 EAS has both production public RevenueCat SDK keys. [TestFlight 1.0.30 upload](https://expo.dev/accounts/wbaxterh/projects/TrickBook/submissions/74fd9b56-12a1-42b6-ae39-8dce99862ab1) finished; confirm Apple processing. [Android 20 internal draft](https://expo.dev/accounts/wbaxterh/projects/TrickBook/submissions/67514f6a-7dcb-4ffe-9c56-603193f5b99b) requested. No production rollout. Separate reviewer accounts created and login verified. Use store-only credential fields.
 
 Play location declaration saved to Publishing overview; send for review after final checks. New store description saved as draft. Existing IARC questionnaire completed May 8. Reassess interaction and purchase disclosures. Data safety currently includes both location types and points to Settings for deletion. Confirm purchase history handling and switch to `/delete-account` only once live.
 
-RevenueCat v1 key verified; server configuration staged outside Git. Production-only webhook saved disabled until backend deployment. Live billing sync and deletion page returned HTTP 404. Validate production and sandbox isolation, reviewer access to Plus, restoration and renewals before attaching the subscription for review. Monitor webhook failures and time to verified access.
+The [deletion request page](https://thetrickbook.com/delete-account) and updated privacy policy are live. Android 20 uploaded to internal testing as a draft. AAB signing metadata and billing permission present; all 68 checked 64-bit libraries passed ELF alignment. Still verify 16 KB installation and runtime, Google product setup, production and sandbox isolation, reviewer access to Plus, restoration and renewals before store submission.
 
 ### What's New · draft for both stores
 
