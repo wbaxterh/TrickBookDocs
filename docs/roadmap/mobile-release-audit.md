@@ -4,11 +4,17 @@ title: Mobile release audit — December 2026
 
 # TrickBook mobile QA · 26 December 2026
 
-## Store candidate 3.3.0 · `d07ebce`
+## iOS TestFlight 3.4.0 (1.0.31) · `e791114` · December 28
+
+Apple confirmed **Complete** and assigned the build to the internal Testers group (one invite). This is not public App Review approval. The signed IPA reports Xcode 27.1 and iOS SDK 27.1. Mobile validation passed 63 tests and the production-readiness scan. Verify the install on device and test purchases and restoration before public submission.
+
+Apple rejected 3.3.0 (1.0.30) during processing with 90186 and 90062 because 3.3.0 was already approved. EAS upload success alone does not establish TestFlight availability. Check Apple Build Uploads after each submission. Keep `IOS_LAST_APPROVED_VERSION` or the floor in `scripts/ios-release-check.cjs` current when a version is approved. The EAS pre-install check requires a higher marketing version and SDK 27 or newer.
+
+## Android and previous iOS candidate 3.3.0 · `d07ebce`
 
 **December 27 production handoff:** EC2 `master` at `64f96ed` (PR 120); Amplify main `c648deb` (PR 185, job 377 succeeded). Verified live health, reviewer logins, privacy save/read/restore, notifications, messages and billing sync. Both reviewer accounts remained free. RevenueCat production-only webhook enabled: dashboard test HTTP 200, unauthenticated probe 401. No actual store transaction exercised. Check failed webhook deliveries, subscription mismatches and overdue account requests after rollout.
 
-EAS has both production public RevenueCat SDK keys. [TestFlight 1.0.30 upload](https://expo.dev/accounts/wbaxterh/projects/TrickBook/submissions/74fd9b56-12a1-42b6-ae39-8dce99862ab1) finished; confirm Apple processing. [Android 20 internal draft](https://expo.dev/accounts/wbaxterh/projects/TrickBook/submissions/67514f6a-7dcb-4ffe-9c56-603193f5b99b) requested. No production rollout. Separate reviewer accounts created and login verified. Use store-only credential fields.
+EAS has both production public RevenueCat SDK keys. [Android 20 internal draft](https://expo.dev/accounts/wbaxterh/projects/TrickBook/submissions/67514f6a-7dcb-4ffe-9c56-603193f5b99b) uploaded. No production rollout. Separate reviewer accounts created and login verified. Use store-only credential fields.
 
 Play location declaration saved to Publishing overview; send for review after final checks. New store description saved as draft. Existing IARC questionnaire completed May 8. Reassess interaction and purchase disclosures. Data safety currently includes both location types and points to Settings for deletion. Confirm purchase history handling and switch to `/delete-account` only once live.
 
