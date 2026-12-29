@@ -66,20 +66,33 @@ External publishing, outreach, and public messaging remain subject to human auth
 
 OpenClaw supports cron expressions and fixed intervals. Jobs can run in isolated sessions or deliver system events into the main session. Each stores status, duration, error counts, and next execution.
 
-The scheduler snapshot inspected on August 23, 2026 contained 41 configured jobs: 21 enabled and 20 disabled. This inventory changes, so the docs track capabilities and important job families rather than private job payloads.
+The December 29, 2026 audit found 19 enabled TrickBook automations before the research expansion. Count active jobs from the scheduler, not archived configuration files. A saved checkpoint can outlive the job that produced it.
 
 | Job family | Typical cadence | Purpose |
 |---|---|---|
 | Instagram engagement | Morning, midday, evening | Engage major and emerging skate/snow accounts |
-| Instagram comment replies | Three times daily | Inspect replies, prevent duplicates, score responses, and log |
-| Daily user growth game | Daily | Count production users and track acquisition streaks |
+| Instagram comment replies | Daily | Inspect replies, prevent duplicates, score responses, and log |
+| Instagram discovery | Daily and weekly | Find shops, skateparks and creators for marketing review |
 | Weekly growth review | Weekly | Summarize progress and set a target |
-| Content engine and reminders | Daily/weekly | Plan and draft TrickBook and portfolio content |
-| X engagement | Three times daily | Join relevant technical and product conversations |
-| LinkedIn engagement | Three times daily | Read messages and engage professional posts |
-| LinkedIn draft rotation | Weekdays | Draft build-in-public, technical PM, and project posts |
+| Spot inventory and editorial | Hourly and daily | Research parks, locations and source links |
+| Event inventory | Daily and weekly | Check resorts, local calendars, cancellations and artwork |
+| Film dispatcher | Twice daily | Select a sport queue, check rights and retain unresolved leads |
+| Shops and tricks | Weekly batches | Resolve duplicates, fill gaps and check rendering |
+| Historical research | Two passes per topic per week | Queue El Toro evidence, careers and crew, and official final results for review |
 
-These complement manual scraping programs such as geographic skatepark enrichment.
+### Reading a run report
+
+Look for a summary in the relevant TrickBook Discord channel. The scheduler records completion separately from message delivery. A local check runs every five minutes while the operator is signed in. It gives delivery 90 seconds to settle, then checks for finished TrickBook runs without a confirmed scheduler announcement. It sends a short receipt with the job name, status, duration and run number. A separate announcement about a published event can accompany a receipt.
+
+An `ok` receipt means the job finished. It does not prove that a record went live or an Instagram comment was posted. Check the job checkpoint and the destination before retrying. When delivery fails, retry the receipt rather than repeating the original action. A missed start has no completion receipt, so compare expected and actual start times after an outage.
+
+### Research limits
+
+Research runs inspect up to four public pages and save at most two candidates. Defer the run if the system drive has less than 25 GiB free or available memory is below 2 GiB. Keep the source, review date, attribution and unresolved conflicts with each claim. An editor must resolve identities and verify evidence before import. [El Toro review cues](../features/ai-companions/knowledge-sources.md) are starting points, not verified landings.
+
+### After a gateway outage
+
+Check the last event-loop samples, restart history and startup phase timestamps. On December 29, the gateway stopped responding while copying plugin files. State upgrade work accounted for about 24 minutes of the subsequent cold start. A running process or an open port alone does not establish recovery. Confirm the scheduler answers, Discord connects and a test receipt arrives before declaring the incident resolved.
 
 ## Cron Job Design Standard
 
