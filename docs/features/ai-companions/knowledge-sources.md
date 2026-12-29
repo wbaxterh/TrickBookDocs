@@ -64,6 +64,16 @@ The command reads `knowledge/video-sources.json`, checks YouTube oEmbed for the 
 
 The first run produced **nine leads** from selected chapters of [Spot History](https://www.youtube.com/playlist?list=PLfYbJqbZjm0PTphF2foiPpdb5gtlPpRLH). Eight point to the 20-stair for review and one to the 22-stair rail. These are candidate matches.
 
+**December 29 review:** the expanded queue checked 13 markers across four uploads. All passed the title, publisher and public spot checks. Seven markers still need individual research. Four previously published landings matched the catalog. Three other claims remain on hold:
+
+| Claim | Review cue | Why it is held |
+|---|---|---|
+| Stevie Churchill, reported 360 | [DIG BMX 8:33](https://www.youtube.com/watch?v=tVOsnyo5ZUM&t=513s) | Alternate source for one existing claim. The repost lacks an eligible catalog cut. Check continuous playback and keep the truckdriver attempt separate. |
+| Derek Tracy, reported early grab | [A Happy Medium 2 at 30:16](https://www.youtube.com/watch?v=7V21_DGAjQg&t=1816s) | The official upload matches. Resolve the rider identity, link the credit and review the full sequence. |
+| Aaron Homoki, reported tuck knee | [A Happy Medium 2 at 44:16](https://www.youtube.com/watch?v=7V21_DGAjQg&t=2656s) | The official upload matches. Resolve identity, trick and rider credit, then check the full sequence. |
+
+The [TransWorld archive](https://skateboarding.com/news/abdarchives-el-toro) points into the same film. A link into a film is not independent footage. Neither the 2011 film release nor the 2012 upload establishes when a trick was landed.
+
 | Source and chapter | Review question |
 | --- | --- |
 | [Episode 1, 1:23](https://www.youtube.com/watch?v=eJn8v6YdFvw&t=83s) | Which clips show attempts and which show a rollaway? The chapter label is auto-generated. |
