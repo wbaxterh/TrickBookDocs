@@ -195,6 +195,7 @@ const sidebars: SidebarsConfig = {
       label: 'Roadmap',
       items: [
         'roadmap/priorities',
+        'roadmap/knowledge-network',
         'roadmap/knowledge-audit-2026-12',
         'roadmap/progress-2026-10',
         'roadmap/signup-onboarding-audit',
