@@ -14,6 +14,22 @@ sidebar_position: 1
 | **Date** | September 2026 |
 | **Related** | [Riders directory ADR](/docs/architecture/adrs/riders-directory) · [Signup audit](/docs/roadmap/signup-onboarding-audit) · [Instructor Outcomes](/docs/features/instructor-outcomes) |
 
+## Member portfolio pilot
+
+**In development.** From your own profile, choose **Manage portfolio** or open **Settings > Preferences > Portfolio**. Pick up to three public feed posts. Choose Riding, Filming, Photography or Editing for each, confirm you are at least 18 and have permission to share, then publish. The first selection appears first. The editor offers the most recent 24 public photo and video posts plus existing selections that still qualify.
+
+Signed-in members can see the work on your profile. Roles are self-reported. Publishing a photo does not create an editorial credit, connect a member to a creator identity or add a source to Kaori.
+
+- Choose **Remove portfolio** to withdraw all selections without deleting the posts. Turning off network visibility, discoverability or activity sharing also removes the portfolio.
+- A post must still belong to the member, be published and public, and have supported media. A private or removed post disappears on the next read. Making a selected post public again can restore it until the selection is removed.
+- A block in either direction hides the portfolio. The portfolio does not display captions, locations, contact information or availability. The adult check relies on self-attestation and any recorded profile age.
+
+### API and rollout
+
+All routes require a signed-in member. `GET /api/portfolios/me` returns eligible samples and current selections. `PUT /api/portfolios/me` accepts `adultConfirmed: true` and an ordered `items` array of unique post IDs and roles. `DELETE /api/portfolios/me` removes the selection. `GET /api/portfolios/:id` rechecks eligibility and returns display media only. Responses are not cached.
+
+Deploy the API before enabling the editor. Check publishing, withdrawal, blocked viewers, post privacy and media playback with two test accounts. Review the number of members who keep a portfolio after a week, withdrawal failures and mistaken-credit reports before inviting organizers.
+
 ## First pilot: find a filmer for a local skate event
 
 The [career and network roadmap](/docs/roadmap/knowledge-network) sets the current build order. The earlier instructor and brand proposal below is background.
