@@ -7,7 +7,21 @@ sidebar_label: Answer quality
 
 **December 22, 2026.** The proposed changes use the same Gemini 3.5 Flash model as the deployed assistant. The biggest errors in the first six questions came from missing footage and UTC dates. The initial Kaori run met both the fact and citation requirements on one of six questions.
 
-## OpenRouter comparison
+## December 29: web search enabled
+
+Kaori met every automated fact and citation check on seven active questions. The four competing models each met both requirements on Park City only. All 28 competitor answers had search evidence. No request failed. Mammoth had expired and was excluded.
+
+| Configuration | All fact patterns | All required citations | Complete |
+|---|---:|---:|---:|
+| Kaori with TrickBook retrieval | 7/7 | 7/7 | 7/7 |
+| Gemini 3.5 Flash with web | 5/7 | 1/7 | 1/7 |
+| GPT-6.3 Astra with web | 5/7 | 1/7 | 1/7 |
+| Claude Opus 5.6 with web | 6/7 | 1/7 | 1/7 |
+| Gemini Helium with web | 5/7 | 1/7 | 1/7 |
+
+The clearest difference was linking the reviewed footage. This was one sample per question, mostly about known clips, scored automatically. It does not establish general superiority. Retained run: `kaori-web-controls-20261229.json`.
+
+## December 22: OpenRouter without web search
 
 On the same first six questions, the candidate improved from 1/6 to 6/6 complete answers. It also passed both additional film questions. The table uses one response per question for each configuration. No requests failed. Costs cover eight answers per row, including tool follow-ups.
 
@@ -36,11 +50,14 @@ Run from `TB-Backend` with the usual server configuration. Previewing the suite 
 ```sh
 npm run --silent kaori:compare
 npm run --silent kaori:compare -- --live
+npm run --silent kaori:compare -- --live --raw
 npm run --silent kaori:compare -- --live --agent-only
 npm run --silent kaori:compare -- --live --transfer
 ```
 
-Use the final `RESULT:` line for the JSON report. It includes each answer, model, tool calls, latency, reported cost, fact checks and citation checks. The test uses synthetic single-turn questions without account history or memory. Kaori uses its response loop with read-only tools; each raw model receives just the question without a search engine, system persona or database. Model IDs are pinned in `scripts/compare-kaori.js`. Review current availability and prices before changing them.
+Factual comparisons now request OpenRouter web search for every competitor (Exa, up to five results per question). Use `--raw` to reproduce the older no-search setup. Each model gets the same single-turn question. Kaori uses TrickBook retrieval and read-only tools. No account history or memory is included.
+
+Save the final `RESULT:` JSON with the answers, questions, model IDs, latency, reported costs and scores. Check `searchEvidence` against the number of questions for each `web:` row. A positive search count or a URL annotation is evidence; the request setting alone is not. Review missing evidence and request errors before drawing conclusions. Equivalent YouTube timestamps count, including short links and in-range citation annotations. Review alternate sources manually before treating an exact-link miss as a factual error.
 
 The six initial questions covered Dixon's two dated sessions, Merlino, Gautreau, the wrong El Toro obstacle, Park City and Mammoth. Two additional questions checked transfer to [CANNONBALL](https://thetrickbook.com/media/couch/cannonball-2026) at Wallenberg and Staples Center. The two calendar cases expire when the events begin. Replace them with verified future events in `kaori-rag/answer-cases.json`.
 

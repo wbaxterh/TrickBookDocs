@@ -17,6 +17,12 @@ A visitor watching a landing at El Toro should be able to follow the clip to the
 5. **Test local demand.** Run the [Long Beach filming pilot](/docs/features/profile-marketplace/) manually. Five paid briefs, three completed jobs and two returning organizers within 60 days are the decision criteria for a self-service board.
 6. **Expand if the pilot works.** Add shop and brand recruiting, team tryouts, sponsorship inquiries and production casting. Test business subscriptions and clearly labeled paid listings before building transactions. Fees never affect historical records, verification or Kaori answers.
 
+## First production credits
+
+The pilot uses the publisher's upload description. [Cult Crew](https://www.youtube.com/watch?v=hpOFOVA-eaQ) lists VEESH and SAUCE for filming, Chris Eiland and Nick Tellez for photography. [A Happy Medium 2](https://www.youtube.com/watch?v=7V21_DGAjQg) says the film is by Buster and Hunter O'Shea. Neither description assigns an individual camera angle to a person.
+
+The proposed `/creators/:slug` pages link back to each work and its original source. They are editorial records, not member accounts. The backend checks the published catalog ID, exact free official watch and embed URLs, and availability before returning credits. If a cut changes, recheck its description and review the mapping in `knowledge/production-credits.json` before restoring credit. Keep ambiguous handles scoped to the work until the identity is resolved.
+
 ## Review
 
 Wes reviews timeline-to-source clicks and incorrect credit reports weekly after release. Check whether riders can find and share evidence on mobile. For the network, measure repeat hiring and confirmed credits separately from signups. For [Kaori](/docs/features/ai-companions/answer-quality), compare identical questions against web-enabled models and retain the actual answers for blind review.
