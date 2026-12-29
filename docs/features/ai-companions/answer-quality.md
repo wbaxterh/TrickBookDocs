@@ -21,6 +21,23 @@ Kaori met every automated fact and citation check on seven active questions. The
 
 The clearest difference was linking the reviewed footage. This was one sample per question, mostly about known clips, scored automatically. It does not establish general superiority. Retained run: `kaori-web-controls-20261229.json`.
 
+## Repeated samples and blind grading
+
+In the benchmark branch, `npm run --silent kaori:compare -- --crew --samples=2` previews two questions about filming and photography on Cult Crew's El Toro edit. Append `--live` to make paid calls. Samples default to one and are capped at five per question per model. Use `answers`, not `questions`, as the denominator for repeated runs.
+
+Save the `RESULT:` line as UTF-8 JSON. From the backend checkout:
+
+```sh
+node scripts/blind-review.js prepare run.json review
+node scripts/blind-review.js grade review/packet.json review/key.json
+```
+
+Give only `packet.json` to a reviewer who has not seen the original results. Keep the key and raw report separate. The packet shuffles answers and removes model labels, costs and automated checks. The answer itself can still hint at the author. Request errors stay in the denominator.
+
+**December 29 crew pilot:** all five systems matched the names in all four responses each. Kaori, Gemini Flash, Opus and Helium linked the original upload four times. Astra did so three times and linked a page embedding the edit once. All 16 competitor answers had search evidence. These are automated checks on two questions about one source. They show no factual advantage on easily searchable credits. The run also exposed unsolicited commentary in Kaori's replies. Retained run: `kaori-crew-20261229.json`.
+
+Mark each field true or false. **factsCorrect** requires the full requested answer and correct role attribution. **sourcesSupport** requires a source that actually establishes the answer, including a timestamp when requested. Accept alternative reliable sources. **unsupportedClaim** flags additional claims the evidence does not establish, such as identifying a particular camera operator from a shared filming credit. Record disagreements in `notes`. Score only after review. A complete answer needs both positive checks and no unsupported claim.
+
 ## December 22: OpenRouter without web search
 
 On the same first six questions, the candidate improved from 1/6 to 6/6 complete answers. It also passed both additional film questions. The table uses one response per question for each configuration. No requests failed. Costs cover eight answers per row, including tool follow-ups.
