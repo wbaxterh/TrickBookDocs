@@ -14,6 +14,19 @@ sidebar_position: 1
 | **Date** | September 2026 |
 | **Related** | [Riders directory ADR](/docs/architecture/adrs/riders-directory) · [Signup audit](/docs/roadmap/signup-onboarding-audit) · [Instructor Outcomes](/docs/features/instructor-outcomes) |
 
+## First pilot: find a filmer for a local skate event
+
+The [career and network roadmap](/docs/roadmap/knowledge-network) sets the current build order. The earlier instructor and brand proposal below is background.
+
+Test one recurring need in Long Beach: a shop or organizer needs someone to film a jam, and a local filmer wants paid work and a credit. Start with introductions through existing member profiles. This is a proposal for review.
+
+1. Recruit three organizers with real dates and ten adult filmers. Ask each organizer for a budget, deliverables, usage rights, deadline and public service area.
+2. Let filmers opt in, select a region and show two examples. Label self-submitted work separately from verified credits. A rider appearance or director credit does not establish who filmed a clip.
+3. Match by availability, region and work samples. Share contact details only after mutual acceptance. Keep private locations out of public listings. Support blocking, reporting and withdrawal.
+4. After delivery, ask both parties to confirm roles. With permission, submit the published edit, credits and timestamped moments for editorial review. A paid job never establishes a landing or buys placement in Kaori answers.
+
+Run the first five briefs by hand. Track time to first qualified response, completed paid jobs, repeat requests and usable credits. Build the self-service board if at least three briefs lead to completed jobs and two organizers request another match within 60 days. If organizers struggle to supply paid briefs, investigate demand before expanding the directory.
+
 ## Product decision
 
 Use the existing member profile as the single identity. A member can opt into two independent capabilities:
