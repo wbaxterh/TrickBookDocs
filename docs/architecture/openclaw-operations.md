@@ -88,7 +88,27 @@ An `ok` receipt means the job finished. It does not prove that a record went liv
 
 ### Research limits
 
-Research runs inspect up to four public pages and save at most two candidates. Defer the run if the system drive has less than 25 GiB free or available memory is below 2 GiB. Keep the source, review date, attribution and unresolved conflicts with each claim. An editor must resolve identities and verify evidence before import. [El Toro review cues](../features/ai-companions/knowledge-sources.md) are starting points, not verified landings.
+The original research jobs inspect up to four public pages. Sponsor and knowledge-gap research can inspect six. Each agent saves at most two candidates. Defer below 25 GiB free disk or 2 GiB available memory. Keep the source, review date, attribution and unresolved conflicts with each claim. [El Toro review cues](../features/ai-companions/knowledge-sources.md) are starting points, not verified landings. The Sunday Dern playlist job stays disabled until an editor closes the El Toro pilot.
+
+### Knowledge checks and review queue
+
+On December 30, 2026, Squid had 27 enabled TrickBook jobs. These five run in isolated sessions on Eastern time. Squid reports to the tricks channel for audits, gaps and intake, and the events channel for finals and sponsors.
+
+| Time | Job | What to check |
+| --- | --- | --- |
+| 00:03 daily | Atlas and graph audit | Compare public source hashes with indexed chunks, check 384-dimensional vectors, query Atlas directly and run five fixed retrieval questions. Check the graph for mixed builds, missing relations and edges older than 30 hours. |
+| 00:14 daily | Kaori gap research | Read the last 24 hours' audit. Investigate retrieval misses, factual benchmark misses and sparse rider careers using public evidence. |
+| 02:06 daily | X Games final tables | Read four edition indexes and up to four outstanding discipline pages. Preserve final rows separately from qualifiers. |
+| 05:04 daily | Research candidate intake | Rebuild the review inbox from dated files. Inspect invalid rows, identity holds and proposed data batches. |
+| 23:04 Mon/Wed/Fri/Sat | Sponsor and rail jam research | Rotate Red Bull, Monster Energy, Rockstar Energy, then USASA and The Snow League. Check the full local calendar before the paginated public API. |
+
+EC2 still builds the indexes. Unchanged chunks retain their old indexing date. Recheck pending differences after the next EC2 build before diagnosing a missed refresh. The December 30 canary found seven pending records, 12,817 chunks, 7,135 graph edges and five passing retrieval questions. Retrieval success measures whether evidence surfaced, not whether Kaori answered correctly.
+
+Regenerate `probes.json` with `node scripts/squid/probes.js probes.json` when the model or golden questions change. The audit uses these fixed query vectors to avoid loading a model on the laptop. Set `SQUID_BENCHMARK_FILE` when running a live factual comparison and transfer the resulting summary to `memory/tb-review/benchmark.json` on Squid. Check `benchmarkDate` in `review/health.json` for the last sample. Only case IDs, scoring flags and the date cross that boundary.
+
+For each proposed batch in `review/inbox.json`, verify the source, final stage, division and rider identity. The intake checks both public environments. Submit one new `rider-batches/dot-*.json` file against `staging` from an authenticated workstation. Run the protected importer in preview mode against the open PR. A merge does not import data. Require separate production approval. Keep disputed placements, Best Trick exceptions and unsupported claim types with editors.
+
+Pause jobs through the scheduler. After fixing a source, rerun intake against the retained files. The finals collector skips completed source URLs and records inaccessible pages for retry. Replaying intake only rebuilds the inbox. Run `node scripts/squid/schedule.mjs` on Squid to preview schedule changes before using `apply`.
 
 ### After a gateway outage
 
